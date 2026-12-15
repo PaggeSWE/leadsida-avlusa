@@ -8,7 +8,8 @@ from urllib.parse import urlencode, quote
 SITE = "https://avlusa.se"
 BRAND = "Avlusa"
 CONTACT = "info@avlusa.se"
-HERO_IMAGE = "/assets/images/madrassinspektion.webp"
+HERO_IMAGE = "/assets/images/inspektion-i-hemmet.webp"
+MATTRESS_IMAGE = "/assets/images/madrassinspektion.webp"
 PARTNER_MAIL = "mailto:" + CONTACT + "?" + urlencode({
     "subject": "Intresseanmälan – samarbete med Avlusa",
     "body": "Hej! Vi är intresserade av ett samarbete med Avlusa.\n\nFöretag: \nOrt och arbetsområde: \nTjänster: \nKontaktperson: \nTelefon/e-post: \n"
@@ -22,8 +23,8 @@ def ico(slug, cls="ico", label=None):
     a = f' role="img" aria-label="{e(label)}"' if label else ' aria-hidden="true"'
     return f'<svg class="{cls}" viewBox="0 0 48 48"{a}>{ICONS[slug]}</svg>'
 
-LOGO_LIGHT = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l11.7 6.75v13.5L16 29.5 4.3 22.75V9.25z" fill="#FBF8F2"/><path d="M10 17.5l6-5.2 6 5.2" fill="none" stroke="#123B2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="21" r="1.7" fill="#B8501C"/></svg>'
-LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l11.7 6.75v13.5L16 29.5 4.3 22.75V9.25z" fill="#123B2E"/><path d="M10 17.5l6-5.2 6 5.2" fill="none" stroke="#FBF8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="21" r="1.7" fill="#E7A56F"/></svg>'
+LOGO_LIGHT = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l11.7 6.75v13.5L16 29.5 4.3 22.75V9.25z" fill="#F8F9F6"/><path d="M10 17.5l6-5.2 6 5.2" fill="none" stroke="#103B32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="21" r="1.7" fill="#C04C18"/></svg>'
+LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l11.7 6.75v13.5L16 29.5 4.3 22.75V9.25z" fill="#103B32"/><path d="M10 17.5l6-5.2 6 5.2" fill="none" stroke="#F8F9F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="21" r="1.7" fill="#E7A56F"/></svg>'
 CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg>'
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7.5 2.7v5.6c0 4.8-3.2 8.3-7.5 9.7-4.3-1.4-7.5-4.9-7.5-9.7V5.7z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>'
@@ -42,7 +43,7 @@ def head(title, desc, path, ld=None, noindex=False):
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{SITE}{path}">
 {rob}
-<meta name="theme-color" content="#123B2E">
+<meta name="theme-color" content="#103B32">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="sv_SE">
 <meta property="og:site_name" content="{BRAND}">
@@ -50,11 +51,11 @@ def head(title, desc, path, ld=None, noindex=False):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:image" content="{SITE}{HERO_IMAGE}">
-<meta property="og:image:alt" content="Illustration av en madrassinspektion i ett sovrum">
+<meta property="og:image:alt" content="Illustration av en skadedjursinspektion i ett hem">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 {ldj}
 </head>
 <body>
@@ -91,7 +92,7 @@ def foot(cta_href="#forfragan"):
 </body>
 </html>'''
 
-def lead_form(pest=None, compact=False, heading="Beskriv ditt problem"):
+def lead_form(pest=None, compact=False, heading="Skicka en förfrågan"):
     tiles = "".join(
         f'<div class="tile"><input type="radio" name="skadedjur" id="sd-{p["slug"]}" value="{p["slug"]}" data-label="{e(p["name"])}" required>'
         f'<label for="sd-{p["slug"]}">{ico(p["slug"],"")}{p["name"]}</label></div>' for p in PESTS)
@@ -103,7 +104,7 @@ def lead_form(pest=None, compact=False, heading="Beskriv ditt problem"):
         for k, t, s in URGENCY)
     dp = f' data-pest="{pest}"' if pest else ""
     return f'''<div class="lead-card" id="forfragan">
- <div class="lead-head"><h2>{heading}</h2><p>Kostnadsfritt och utan förpliktelser. Tar cirka två minuter.</p>
+ <div class="lead-head"><h2>{heading}</h2><p>Kostnadsfritt och utan förpliktelser.</p>
   <noscript><p class="launch-note">Aktivera JavaScript för att använda formuläret, eller mejla <a href="mailto:{CONTACT}">{CONTACT}</a>.</p></noscript>
  </div>
  <div class="progress" aria-hidden="true"><div class="progress-bar"><span></span></div><div class="progress-label">Steg 1 av 5</div></div>
@@ -156,43 +157,42 @@ def home():
            "description":"Förmedlingstjänst för privatpersoner och företag som söker hjälp med skadedjursbekämpning och sanering."}
     web = {"@context":"https://schema.org","@type":"WebSite","name":BRAND,"url":SITE,"inLanguage":"sv-SE"}
     chips = "".join(f'<a class="chip" href="/kunskapsbank/{s}/">{ico(s,"")}{P[s]["name"]}</a>' for s in ["vaggloss","kackerlackor","rattor-och-moss","getingar"])
-    cats = "".join(f'<a class="cat reveal" href="/kunskapsbank/{p["slug"]}/">{ico(p["slug"])}<h3>{p["name"]}</h3><p>{e(p["short"])}</p><span class="arrow">{ARROW}</span></a>' for p in PESTS)
-    kb = "".join(f'<a href="/kunskapsbank/{s}/" class="reveal"><div class="kb-art">{ico(s,"")}</div><div class="kb-body"><span>{P[s]["name"]}</span><h3>{e(P[s]["title"])}</h3></div></a>' for s in ["vaggloss","rattor-och-moss","kackerlackor","husbock"])
+    cats = "".join(f'<a class="cat" href="/kunskapsbank/{p["slug"]}/">{ico(p["slug"])}<h3>{p["name"]}</h3><p>{e(p["short"])}</p><span class="arrow">{ARROW}</span></a>' for p in PESTS)
+    kb = "".join(f'<a href="/kunskapsbank/{s}/"><div class="kb-art">{ico(s,"")}</div><div class="kb-body"><h3>{e(P[s]["title"])}</h3></div>{ARROW}</a>' for s in ["rattor-och-moss","kackerlackor","husbock"])
+    kb_feature = f'<a class="kb-feature" href="/kunskapsbank/vaggloss/"><div class="kb-feature-photo"><img src="{MATTRESS_IMAGE}" alt="Illustration av en madrassinspektion" width="1440" height="960" loading="lazy" decoding="async"><span>Illustrationsbild</span></div><div class="kb-feature-body"><h3>{e(P["vaggloss"]["title"])}</h3>{ARROW}</div></a>' 
     local = "".join(f'<a href="/{l["slug"]}/">{l["h1"]}<span>{ARROW_SMALL}</span></a>' for l in LOCAL)
     return head("Avlusa – hitta hjälp med skadedjur och sanering nära dig",
                 "Skadedjur hemma? Beskriv ditt problem och skicka en kostnadsfri förfrågan. Avlusa undersöker vilka saneringsföretag som kan passa för ditt ärende.",
                 "/", [org, web, faq_ld(FAQ)]) + f'''
 <section class="hero">
  <div class="wrap hero-grid">
-  <div>
-   <p class="eyebrow">Skadedjur och sanering</p>
-   <h1>Skadedjur hemma? Vi hjälper dig hitta <em>rätt hjälp.</em></h1>
-   <p class="lede">Beskriv ditt problem så undersöker vi om det finns ett saneringsföretag som kan hjälpa dig.</p>
-   <p class="assure-m">{CHECK}Kostnadsfritt och utan förpliktelser</p>
+  <div class="hero-copy">
+   <p class="eyebrow">Skadedjursbekämpning &amp; sanering</p>
+   <h1>Skadedjur hemma? <em>Hitta rätt hjälp.</em></h1>
+   <p class="lede">Beskriv ditt problem så undersöker vi vilket saneringsföretag som kan hjälpa dig.</p>
    <ul class="assure">
-    <li>{CHECK}<span><strong>Kostnadsfritt</strong> att skicka en förfrågan – du bestämmer själv om du vill gå vidare.</span></li>
-    <li>{CHECK}<span><strong>Ett formulär</strong> där du beskriver problemet, platsen och hur bråttom det är.</span></li>
-    <li>{CHECK}<span><strong>Dina uppgifter</strong> delas bara med relevanta saneringsföretag om vi hittar en matchning.</span></li>
+    <li>{CHECK}<span>En kostnadsfri förfrågan</span></li>
+    <li>{CHECK}<span>Du väljer själv om du går vidare</span></li>
    </ul>
-   <figure class="hero-photo">
-    <img src="{HERO_IMAGE}" alt="En madrassöm inspekteras med handskar och ficklampa" width="1440" height="960" decoding="async">
-    <figcaption>Illustrationsbild</figcaption>
-   </figure>
   </div>
+  <figure class="hero-photo">
+   <img src="{HERO_IMAGE}" alt="Inspektion av golvlister med ficklampa" width="1500" height="625" decoding="async" fetchpriority="high">
+   <figcaption>Illustrationsbild</figcaption>
+  </figure>
   {lead_form()}
  </div>
 </section>
 
 <section class="sec sec-tight" id="tjanster" aria-labelledby="h-tjanster">
  <div class="wrap">
-  <div class="sec-head"><div><p class="eyebrow">Vad behöver du hjälp med?</p><h2 id="h-tjanster">Välj vad det gäller</h2></div><p>Läs om hur du känner igen skadedjuret, vad du kan göra själv och när det är dags att ta hjälp av ett saneringsföretag.</p></div>
+  <div class="sec-head"><div><h2 id="h-tjanster">Vilket skadedjur har du?</h2></div><p>Läs om hur du känner igen skadedjuret, vad du kan göra själv och när det är dags att ta hjälp av ett saneringsföretag.</p></div>
   <div class="cats">{cats}</div>
  </div>
 </section>
 
 <section class="sec sec-sand" id="sa-fungerar-det" aria-labelledby="h-steg">
  <div class="wrap">
-  <div class="sec-head"><div><p class="eyebrow">Så fungerar det</p><h2 id="h-steg">Tre steg till rätt hjälp</h2></div><p>Du beskriver problemet en gång. Vi undersöker om ett företag i vårt nätverk kan ta emot förfrågan.</p></div>
+  <div class="sec-head"><div><h2 id="h-steg">Så fungerar det</h2></div><p>Du beskriver problemet en gång. Vi undersöker om ett företag i vårt nätverk kan ta emot förfrågan.</p></div>
   <ol class="steps3">
    <li class="reveal"><h3>Beskriv ditt problem</h3><p>Berätta vilket skadedjur det gäller, vilken typ av bostad eller lokal och hur bråttom det är. Bifoga gärna bilder.</p></li>
    <li class="reveal"><h3>Vi söker en matchning</h3><p>Vi utgår från skadedjur, fastighetstyp och postnummer. Om ett lämpligt företag finns kan din förfrågan förmedlas.</p></li>
@@ -203,7 +203,7 @@ def home():
 
 <section class="sec sec-forest" aria-labelledby="h-trygg">
  <div class="wrap">
-  <div class="sec-head"><div><p class="eyebrow">Tryggt och tydligt</p><h2 id="h-trygg">Därför finns Avlusa</h2></div><p>Den som har skadedjur hemma vill ha hjälp snabbt och vill inte behöva ringa runt. Vi gör det enklare att nå rätt företag.</p></div>
+  <div class="sec-head"><div><h2 id="h-trygg">Därför finns Avlusa</h2></div><p>Den som har skadedjur hemma vill ha hjälp snabbt och vill inte behöva ringa runt. Vi gör det enklare att nå rätt företag.</p></div>
   <div class="trust">
    <div class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4l2-6 4 12 2-6h4"/></svg><h3>Varför tjänsten finns</h3><p>Det kan vara svårt att veta vilket företag som hanterar vilket problem. Avlusa samlar förfrågan på ett ställe och undersöker möjligheten att förmedla den till relevanta företag.</p></div>
    <div class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="M10 7h4a3 3 0 013 3v4M14 17h-4a3 3 0 01-3-3v-4"/></svg><h3>Så fungerar matchningen</h3><p>Vi utgår från skadedjur, typ av fastighet, hur akut det är och postnummer. Vi utför inte själva arbetet och har ingen del i avtalet mellan dig och företaget.</p></div>
@@ -214,14 +214,14 @@ def home():
 
 <section class="sec" aria-labelledby="h-kb">
  <div class="wrap">
-  <div class="sec-head"><div><p class="eyebrow">Kunskapsbank</p><h2 id="h-kb">Förstå problemet innan du agerar</h2></div><p>Identifiering, förebyggande åtgärder och råd om när det är dags att anlita en fackman. <a href="/kunskapsbank/">Se hela kunskapsbanken</a></p></div>
-  <div class="kb">{kb}</div>
+  <div class="sec-head"><div><p class="eyebrow">Kunskapsbank</p><h2 id="h-kb">Förstå problemet innan du agerar</h2></div><p>Lär dig känna igen vanliga skadedjur och se vilka åtgärder som kan hjälpa.</p></div>
+  <div class="kb-home">{kb_feature}<div class="kb-list">{kb}<a class="kb-all" href="/kunskapsbank/">Alla guider i kunskapsbanken {ARROW}</a></div></div>
  </div>
 </section>
 
 <section class="sec sec-tight sec-sand" aria-labelledby="h-lokal">
  <div class="wrap">
-  <div class="sec-head"><div><p class="eyebrow">Hjälp nära dig</p><h2 id="h-lokal">Skadedjursbekämpning på din ort</h2></div><p>Information för några av Sveriges största städer. Vi tar emot förfrågningar från hela landet, men tillgången till företag varierar.</p></div>
+  <div class="sec-head"><div><h2 id="h-lokal">Skadedjursbekämpning på din ort</h2></div><p>Information för några av Sveriges största städer. Vi tar emot förfrågningar från hela landet, men tillgången till företag varierar.</p></div>
   <div class="local">{local}</div>
  </div>
 </section>
@@ -233,13 +233,13 @@ def home():
 
 <section class="sec" aria-labelledby="h-faq">
  <div class="wrap">
-  <div class="faq-wrap"><div class="sec-head"><p class="eyebrow">Vanliga frågor</p><h2 id="h-faq">Bra att veta</h2><p>Hittar du inte svaret? Mejla <a href="mailto:{CONTACT}">{CONTACT}</a>.</p></div>
+  <div class="faq-wrap"><div class="sec-head"><h2 id="h-faq">Vanliga frågor</h2><p>Hittar du inte svaret? Mejla <a href="mailto:{CONTACT}">{CONTACT}</a>.</p></div>
   <div class="faq">{faq_html(FAQ)}</div></div>
  </div>
 </section>
 
 <section class="sec sec-tight" aria-labelledby="h-cta">
- <div class="wrap"><div class="cta-band"><div><h2 id="h-cta">Få hjälp med ditt skadedjursproblem</h2><p>Det tar cirka två minuter att skicka en förfrågan.</p></div><div class="actions"><a class="btn btn-primary" href="#forfragan">Skicka förfrågan {ARROW}</a></div></div></div>
+ <div class="wrap"><div class="cta-band"><div><h2 id="h-cta">Få hjälp med ditt skadedjursproblem</h2><p>Skicka in din förfrågan kostnadsfritt och utan förpliktelser.</p></div><div class="actions"><a class="btn btn-primary" href="#forfragan">Skicka förfrågan {ARROW}</a></div></div></div>
 </section>
 ''' + foot()
 
@@ -260,7 +260,7 @@ def article(p):
     c, ld = crumbs([("/", "Start"), ("/kunskapsbank/", "Kunskapsbank"), (None, p["name"])])
     body = "".join(f'<h2>{e(h)}</h2>{t}' for h, t in p["sections"])
     if p["slug"] == "vaggloss":
-        body = f'<figure class="article-photo"><img src="{HERO_IMAGE}" width="1440" height="960" alt="Madrassöm inspekteras med ficklampa" loading="lazy" decoding="async"><figcaption>Illustrationsbild – inspektion av en madrass, inte ett foto av vägglöss.</figcaption></figure>' + body
+        body = f'<figure class="article-photo"><img src="{MATTRESS_IMAGE}" width="1440" height="960" alt="Madrassöm inspekteras med ficklampa" loading="lazy" decoding="async"><figcaption>Illustrationsbild – inspektion av en madrass, inte ett foto av vägglöss.</figcaption></figure>' + body
     photo_links = {
         "vaggloss": ("https://wwwn.cdc.gov/phil/Details.aspx?pid=12704", "Se en verklig bild av en vuxen vägglus hos CDC", "CDC / Blaine Mathison"),
         "kackerlackor": ("https://commons.wikimedia.org/wiki/File:Blatella_germanica_(German_cockroach).jpg", "Se en verklig bild av en tysk kackerlacka", "U.S. EPA / Wikimedia Commons"),
