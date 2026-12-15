@@ -49,7 +49,8 @@ class BuildChecks(unittest.TestCase):
                         if url.fragment and dest.suffix=='.html':
                             self.assertIn(url.fragment,Page(dest).ids,f"{page}: {link}")
                     if page.name=='index.html' and 'id="lead"' in page.read_text():
-                        self.assertIn(build.LAUNCH_NOTE,page.read_text())
+                        self.assertNotIn("Vi bygger just nu vårt företagsnätverk",page.read_text())
+                self.assertIn('Om vi inte hittar ett lämpligt företag kan förfrågan inte förmedlas.',(root/'index.html').read_text())
                 self.assertGreater((root/'assets/images/madrassinspektion.webp').stat().st_size,10000)
                 self.assertIn('mailto:info@avlusa.se?subject=',(root/'for-saneringsforetag/index.html').read_text())
                 self.assertIn('url=/integritet/',(root/'integritet.html').read_text())

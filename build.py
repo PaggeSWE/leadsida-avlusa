@@ -8,8 +8,6 @@ from urllib.parse import urlencode, quote
 SITE = "https://avlusa.se"
 BRAND = "Avlusa"
 CONTACT = "info@avlusa.se"
-# Tills det finns bekräftade företag i nätverket ska vi inte utlova matchning.
-LAUNCH_NOTE = "Vi bygger just nu vårt företagsnätverk. Vi kan därför inte garantera att ett företag kan ta emot din förfrågan."
 HERO_IMAGE = "/assets/images/madrassinspektion.webp"
 PARTNER_MAIL = "mailto:" + CONTACT + "?" + urlencode({
     "subject": "Intresseanmälan – samarbete med Avlusa",
@@ -89,7 +87,7 @@ def foot(cta_href="#forfragan"):
  </div>
 </footer>
 <div class="m-cta"><a class="btn btn-primary" href="{cta_href}">Skicka förfrågan {ARROW}</a></div>
-<script src="/assets/site.js?v=2" defer></script>
+<script src="/assets/site.js?v=3" defer></script>
 </body>
 </html>'''
 
@@ -106,7 +104,6 @@ def lead_form(pest=None, compact=False, heading="Beskriv ditt problem"):
     dp = f' data-pest="{pest}"' if pest else ""
     return f'''<div class="lead-card" id="forfragan">
  <div class="lead-head"><h2>{heading}</h2><p>Kostnadsfritt och utan förpliktelser. Tar cirka två minuter.</p>
-  <p class="launch-note">{LAUNCH_NOTE}</p>
   <noscript><p class="launch-note">Aktivera JavaScript för att använda formuläret, eller mejla <a href="mailto:{CONTACT}">{CONTACT}</a>.</p></noscript>
  </div>
  <div class="progress" aria-hidden="true"><div class="progress-bar"><span></span></div><div class="progress-label">Steg 1 av 5</div></div>
@@ -314,7 +311,7 @@ def about():
 <section class="page-hero"><div class="wrap">{c}<p class="eyebrow">Om tjänsten</p><h1>Länken mellan dig och saneringsföretagen</h1><p class="lede">Avlusa är inte ett saneringsföretag. Vi tar emot din förfrågan och undersöker vilka företag som kan passa för den typ av problem du beskriver.</p></div></section>
 <div class="wrap article-grid"><article class="prose">
  <h2>Varför Avlusa finns</h2><p>När man upptäcker skadedjur hemma vill man ha hjälp snabbt. Samtidigt är det inte självklart vilket företag som hanterar vad, eller vilka som arbetar i ens område. Avlusa gör det möjligt att beskriva problemet en gång och, om ett lämpligt företag finns, få kontakt med det.</p>
- <h2>Så fungerar matchningen</h2><p>Förfrågan matchas utifrån fyra saker: vilket skadedjur det gäller, typ av fastighet, hur akut det är och postnummer. Om ett lämpligt saneringsföretag finns i nätverket kan förfrågan förmedlas dit. {LAUNCH_NOTE}</p><p>Avtal, pris och genomförande kommer du överens om direkt med företaget. Avlusa är inte part i det avtalet och utför inte själva arbetet.</p>
+ <h2>Så fungerar matchningen</h2><p>Förfrågan matchas utifrån fyra saker: vilket skadedjur det gäller, typ av fastighet, hur akut det är och postnummer. Om ett lämpligt saneringsföretag finns i nätverket kan förfrågan förmedlas dit.</p><p>Avtal, pris och genomförande kommer du överens om direkt med företaget. Avlusa är inte part i det avtalet och utför inte själva arbetet.</p>
  <h2>Vad kostar det?</h2><p>Det är kostnadsfritt för dig att skicka en förfrågan. Avlusas affärsmodell är att samarbeta med saneringsföretag. Du betalar inte Avlusa för att skicka en förfrågan.</p>
  <h2>Dina personuppgifter</h2><p>Vi behandlar de uppgifter som behövs för att hantera förfrågan och delar dem bara med relevanta företag om en matchning finns. Läs mer i <a href="/integritet/">integritetspolicyn</a>.</p>
  <h2 id="for-foretag">För saneringsföretag</h2><p>Arbetar du med skadedjursbekämpning eller sanering och vill ta emot förfrågningar från kunder i ditt område? Läs mer på <a href="/for-saneringsforetag/">vår sida för saneringsföretag</a> och anmäl ditt intresse.</p>

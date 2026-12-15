@@ -133,7 +133,7 @@ FAQ = [
  ("Kostar det något att skicka en förfrågan?","Nej. Det är kostnadsfritt att skicka en förfrågan och du förbinder dig inte till något. Om ett företag kontaktar dig kommer ni överens om pris och upplägg direkt."),
  ("Är Avlusa ett saneringsföretag?","Nej. Avlusa är en förmedlingstjänst. Vi utför inte själva sanering eller bekämpning utan undersöker om en förfrågan kan förmedlas till ett lämpligt saneringsföretag."),
  ("Vilka får mina uppgifter?","Om ett lämpligt saneringsföretag finns kan dina uppgifter förmedlas dit, så att företaget kan kontakta dig om din förfrågan. Läs mer i vår integritetspolicy."),
- ("Kan jag vara säker på att få kontakt med ett företag?","Nej. Vi bygger just nu vårt företagsnätverk och kan inte garantera att en förfrågan kan förmedlas. Vid brådskande problem bör du även kontakta din hyresvärd, ditt försäkringsbolag eller en saneringsfirma direkt."),
+ ("Vad händer om det inte finns ett företag för mitt ärende?","Vi går igenom din förfrågan utifrån typ av skadedjur, fastighet och område. Om vi inte hittar ett lämpligt företag kan förfrågan inte förmedlas. Vid brådskande problem bör du även kontakta din hyresvärd, ditt försäkringsbolag eller en saneringsfirma direkt."),
  ("Varför vill ni ha postnummer?","Postnumret används för att hitta företag som arbetar i ditt område. Din fullständiga adress behöver du bara lämna till det företag du själv väljer att anlita."),
  ("Kan jag skicka bilder?","Ja. En eller flera bilder gör det mycket lättare för ett företag att förstå problemet och ge rätt råd från början."),
  ("Täcker försäkringen sanering?","Det beror på ditt försäkringsbolag och vilket skadedjur det gäller. Många hemförsäkringar omfattar sanering av vissa skadedjur. Kontakta ditt försäkringsbolag för besked."),
