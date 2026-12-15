@@ -115,11 +115,11 @@ PESTS = [
   "sections":[
    ("Osäker på vad du har hemma?","<p>Det är vanligt att inte veta vilket djur det rör sig om. Ta gärna en bild och beskriv var och när du ser det. Bilder underlättar mycket för den som ska bedöma problemet.</p>"),
    ("Exempel på andra problem","<ul><li>Fåglar som bygger bo i ventiler eller under takpannor.</li><li>Flugor och fluglarver.</li><li>Skalbaggar i livsmedel.</li><li>Spindlar i stora mängder.</li></ul>"),
-   ("Så går du vidare","<p>Skicka en förfrågan och beskriv problemet så noga du kan. Förfrågan går vidare till ett företag som arbetar med den typen av problem.</p>"),
+   ("Så går du vidare","<p>Skicka en förfrågan och beskriv problemet så noga du kan. Om vi hittar ett lämpligt företag kan förfrågan förmedlas dit.</p>"),
   ]},
  {"slug":"ovrig-sanering","name":"Övrig sanering","short":"Till exempel städning efter angrepp, lukt eller fågelsäkring.",
   "title":"Övrig sanering – när det inte bara handlar om skadedjur",
-  "desc":"Behöver du sanering efter ett angrepp, fågelsäkring eller hjälp med något annat? Beskriv behovet så förmedlar vi förfrågan.",
+  "desc":"Behöver du sanering efter ett angrepp, fågelsäkring eller hjälp med något annat? Beskriv behovet så undersöker vi om det finns möjlighet att förmedla förfrågan.",
   "sections":[
    ("Vad kan det gälla?","<ul><li>Rengöring och sanering efter skadedjursangrepp.</li><li>Fågelsäkring av tak, balkonger och ventiler.</li><li>Tätning av ingångsvägar.</li><li>Kontroller inför köp eller försäljning.</li></ul>"),
    ("Så går du vidare","<p>Beskriv vad som behöver göras, vilken typ av fastighet det gäller och hur bråttom det är. Bifoga gärna bilder.</p>"),
@@ -130,9 +130,10 @@ PROPERTY = ["Lägenhet","Villa eller radhus","Fritidshus","Bostadsrättsförenin
 URGENCY = [("akut","Akut","Så snart som möjligt"),("vecka","Inom en vecka","Snart, men inte i dag"),("ingen","Ingen brådska","Jag vill planera")]
 
 FAQ = [
- ("Kostar det något att skicka en förfrågan?","Nej. Det är kostnadsfritt att skicka en förfrågan och du förbinder dig inte till något. Pris och upplägg kommer du överens om direkt med det företag som kontaktar dig."),
- ("Är Avlusa ett saneringsföretag?","Nej. Avlusa är en förmedlingstjänst. Vi utför inte själva sanering eller bekämpning utan skickar din förfrågan vidare till saneringsföretag som arbetar med den typ av problem du beskriver."),
- ("Vilka får mina uppgifter?","Dina uppgifter skickas till det eller de saneringsföretag som matchas mot din förfrågan, så att de kan kontakta dig. Läs mer i vår integritetspolicy."),
+ ("Kostar det något att skicka en förfrågan?","Nej. Det är kostnadsfritt att skicka en förfrågan och du förbinder dig inte till något. Om ett företag kontaktar dig kommer ni överens om pris och upplägg direkt."),
+ ("Är Avlusa ett saneringsföretag?","Nej. Avlusa är en förmedlingstjänst. Vi utför inte själva sanering eller bekämpning utan undersöker om en förfrågan kan förmedlas till ett lämpligt saneringsföretag."),
+ ("Vilka får mina uppgifter?","Om ett lämpligt saneringsföretag finns kan dina uppgifter förmedlas dit, så att företaget kan kontakta dig om din förfrågan. Läs mer i vår integritetspolicy."),
+ ("Kan jag vara säker på att få kontakt med ett företag?","Nej. Vi bygger just nu vårt företagsnätverk och kan inte garantera att en förfrågan kan förmedlas. Vid brådskande problem bör du även kontakta din hyresvärd, ditt försäkringsbolag eller en saneringsfirma direkt."),
  ("Varför vill ni ha postnummer?","Postnumret används för att hitta företag som arbetar i ditt område. Din fullständiga adress behöver du bara lämna till det företag du själv väljer att anlita."),
  ("Kan jag skicka bilder?","Ja. En eller flera bilder gör det mycket lättare för ett företag att förstå problemet och ge rätt råd från början."),
  ("Täcker försäkringen sanering?","Det beror på ditt försäkringsbolag och vilket skadedjur det gäller. Många hemförsäkringar omfattar sanering av vissa skadedjur. Kontakta ditt försäkringsbolag för besked."),
@@ -141,35 +142,35 @@ FAQ = [
 # Lokala landningssidor: (slug, pest-slug, rubrik, stad, unik text)
 LOCAL = [
  {"slug":"vaggloss-stockholm","pest":"vaggloss","city":"Stockholm","h1":"Vägglöss i Stockholm",
-  "lead":"Har du hittat vägglöss i Stockholm? Beskriv problemet så förmedlar vi din förfrågan till saneringsföretag som arbetar i Stockholmsområdet.",
+  "lead":"Har du hittat vägglöss i Stockholm? Beskriv problemet så undersöker vi om ett saneringsföretag i Stockholmsområdet kan ta emot din förfrågan.",
   "body":[
    ("Vägglöss i en storstad","<p>Stockholm har många flerbostadshus, mycket resande och en stor andrahandsmarknad för möbler – faktorer som gör att vägglöss kan få fäste och spridas mellan lägenheter. Ju tidigare ett angrepp upptäcks och hanteras, desto enklare är det oftast att bli av med det.</p>"),
    ("Bor du i hyresrätt eller bostadsrätt?","<p>I hyresrätt ska du kontakta din hyresvärd, som ofta har avtal med en saneringsfirma. I bostadsrätt eller villa ansvarar du i regel själv – kontrollera vad hemförsäkringen omfattar. I en bostadsrättsförening kan det också vara bra att informera styrelsen, eftersom grannlägenheter kan behöva kontrolleras.</p>"),
    ("Inför att saneraren kommer","<ul><li>Flytta inte runt saker mellan rum.</li><li>Tvätta textilier i 60 °C och förvara dem i förseglade påsar.</li><li>Gör det lätt att komma åt sängar, lister och eluttag.</li></ul>"),
   ]},
  {"slug":"sanering-goteborg","pest":"ovrig-sanering","city":"Göteborg","h1":"Skadedjurssanering i Göteborg",
-  "lead":"Behöver du sanering i Göteborg? Berätta vad det gäller så skickar vi förfrågan vidare till företag som arbetar i Göteborgsområdet.",
+  "lead":"Behöver du sanering i Göteborg? Berätta vad det gäller så undersöker vi om ett företag i Göteborgsområdet kan ta emot förfrågan.",
   "body":[
    ("Från innerstaden till kranskommunerna","<p>Behovet ser olika ut i en lägenhet i centrala Göteborg och i en villa i någon av kranskommunerna. I flerbostadshus handlar det ofta om insekter som sprids mellan lägenheter, medan villor oftare drabbas av gnagare som söker sig in under den kalla årstiden.</p>"),
    ("Vanliga ärenden","<ul><li>Vägglöss och kackerlackor i lägenheter.</li><li>Råttor och möss i villor och källare.</li><li>Getingbon under sommaren.</li><li>Sanering och tätning efter ett angrepp.</li></ul>"),
    ("Så får du bäst hjälp","<p>Beskriv vad du har sett, var i bostaden och sedan hur länge. Bifoga gärna bilder. Ju mer information, desto lättare är det för företaget att ge rätt råd och ett rimligt prisförslag.</p>"),
   ]},
  {"slug":"skadedjursbekampning-malmo","pest":"ovriga-skadedjur","city":"Malmö","h1":"Skadedjursbekämpning i Malmö",
-  "lead":"Problem med skadedjur i Malmö? Skicka en förfrågan så förmedlar vi den till skadedjursföretag som arbetar i Malmö med omnejd.",
+  "lead":"Problem med skadedjur i Malmö? Skicka en förfrågan så undersöker vi om ett saneringsföretag i Malmö med omnejd kan ta emot den.",
   "body":[
    ("Skadedjur i Skåne","<p>Det mildare klimatet i södra Sverige gör att vissa skadedjur kan vara aktiva under en längre del av året. I tät stadsmiljö som Malmö är gnagare och insekter som sprids mellan lägenheter vanliga ärenden.</p>"),
    ("När ska du höra av dig?","<ul><li>När du ser gnagare eller spår av dem inomhus.</li><li>När du hittar insekter som du inte känner igen.</li><li>När egna åtgärder inte räcker.</li></ul>"),
-   ("Företag eller privatperson?","<p>Tjänsten fungerar både för privatpersoner och för företag, föreningar och fastighetsägare. Välj fastighetstyp i formuläret så går förfrågan till företag som hanterar den sortens uppdrag.</p>"),
+   ("Företag eller privatperson?","<p>Tjänsten fungerar både för privatpersoner och för företag, föreningar och fastighetsägare. Välj fastighetstyp i formuläret så att vi kan bedöma vilka företag som skulle kunna hantera uppdraget.</p>"),
   ]},
  {"slug":"kackerlackor-uppsala","pest":"kackerlackor","city":"Uppsala","h1":"Kackerlackor i Uppsala",
-  "lead":"Har du sett kackerlackor i Uppsala? Beskriv problemet så skickar vi förfrågan vidare till saneringsföretag i Uppsalaområdet.",
+  "lead":"Har du sett kackerlackor i Uppsala? Beskriv problemet så undersöker vi om ett saneringsföretag i Uppsalaområdet kan ta emot förfrågan.",
   "body":[
    ("Studentboende och flerbostadshus","<p>Uppsala har många studentbostäder och flerbostadshus, där kackerlackor kan sprida sig via installationsschakt och gemensamma utrymmen. Det gör att ett angrepp ofta behöver hanteras i flera lägenheter samtidigt.</p>"),
    ("Gör så här först","<ul><li>Meddela hyresvärden eller föreningen direkt.</li><li>Undvik egna sprejer – de kan driva djuren vidare.</li><li>Förvara mat tätt och håll diskbänken torr.</li></ul>"),
    ("Vad händer sedan?","<p>En saneringsfirma inspekterar, sätter in åtgärder som betesmedel och följer upp tills problemet är borta. Beskriv i förfrågan var du har sett djuren och hur ofta.</p>"),
   ]},
  {"slug":"rattsanering-vasteras","pest":"rattor-och-moss","city":"Västerås","h1":"Råttsanering i Västerås",
-  "lead":"Har du råttor eller möss i Västerås? Skicka en förfrågan så förmedlar vi den till skadedjursföretag som arbetar i Västeråsområdet.",
+  "lead":"Har du råttor eller möss i Västerås? Skicka en förfrågan så undersöker vi om ett skadedjursföretag i Västeråsområdet kan ta emot den.",
   "body":[
    ("Gnagare söker värme","<p>När det blir kallare ute söker sig råttor och möss in i villor, källare och förråd. Gnagare kan orsaka skador på kablar och isolering, så det är bra att agera tidigt.</p>"),
    ("Tecken att hålla utkik efter","<ul><li>Spillning i skåp, på vinden eller i garaget.</li><li>Gnagmärken på förpackningar och trä.</li><li>Ljud i väggar och bjälklag på kvällen.</li></ul>"),
