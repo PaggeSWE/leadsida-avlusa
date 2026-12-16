@@ -34,7 +34,8 @@ class BuildChecks(unittest.TestCase):
                 build.build()
                 root=Path(tmp)
                 urls=ET.parse(root/'sitemap.xml').getroot()
-                self.assertEqual(len(urls),22)
+                self.assertEqual(len(urls),5+len(build.PESTS)+len(build.GUIDES)+len(build.LOCAL)+1)
+                self.assertEqual(len(build.LOCAL),len({l['slug'] for l in build.LOCAL}))
                 self.assertIn('https://avlusa.se/for-saneringsforetag/',[x[0].text for x in urls])
                 for page in root.rglob('*.html'):
                     parsed=Page(page)
