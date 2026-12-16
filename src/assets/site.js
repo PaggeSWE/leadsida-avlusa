@@ -3,7 +3,10 @@
 var WEBHOOK="https://vapelarm.app.n8n.cloud/webhook/leadsidor";
 document.documentElement.classList.remove("no-js");
 window.dataLayer=window.dataLayer||[];
-function track(ev,data){var o={event:ev};for(var k in data)o[k]=data[k];window.dataLayer.push(o);}
+function track(ev,data){var o={event:ev};for(var k in data)o[k]=data[k];window.dataLayer.push(o);beacon(ev,data);}
+/* Anonym formulärmätning till separat n8n-mål (inte lead-webhooken): inga cookies, ingen lagring i webbläsaren, inga personuppgifter. Skickas bara från avlusa.se. */
+var MATNING="https://vapelarm.app.n8n.cloud/webhook/avlusa-matning",MATN={lead_form_view:"view",lead_form_start:"start",lead_form_step:"step",lead_form_error:"error",lead_submit:"submit"};
+function beacon(ev,data){var e=MATN[ev];if(!e||!/(^|\.)avlusa\.se$/.test(location.hostname)||!window.fetch)return;var st=(data&&data.step)||(e==="start"?1:e==="submit"?5:0);try{fetch(MATNING+"?e="+e+"&s="+st,{mode:"no-cors",keepalive:true,credentials:"omit"}).catch(function(){});}catch(x){}}
 
 /* Header + meny */
 var header=document.querySelector(".site-header");
@@ -60,11 +63,12 @@ form.addEventListener("change",function(e){
  }
 });
 
+if("IntersectionObserver" in window){var seenForm=false;new IntersectionObserver(function(es,ob){if(!seenForm&&es[0].isIntersecting){seenForm=true;track("lead_form_view",{form_page:location.pathname});ob.disconnect();}},{threshold:0.3}).observe(form);}
 function valid(i){
  var s=steps[i],ok=true;
  if(i===3&&pendingImages){status.className="form-status";status.textContent="Vänta tills bilderna har bearbetats.";return false;}
  var radios=s.querySelectorAll("input[type=radio]");
- if(radios.length&&!s.querySelector("input[type=radio]:checked")){status.className="form-status err";status.textContent="Välj ett alternativ för att fortsätta.";return false;}
+ if(radios.length&&!s.querySelector("input[type=radio]:checked")){status.className="form-status err";status.textContent="Välj ett alternativ för att fortsätta.";track("lead_form_error",{form_page:location.pathname,step:i+1});return false;}
  var pn=s.querySelector("#f-postnr");
  if(pn){var v=pn.value.replace(/\s/g,"");if(!/^\d{5}$/.test(v)){err(pn,"Ange ett postnummer med fem siffror.");ok=false;}}
  var namn=s.querySelector("#f-namn");
@@ -78,7 +82,7 @@ function valid(i){
   var c=s.querySelector("#f-consent");
   if(!c.checked){status.className="form-status err";status.textContent="Du behöver godkänna hur din förfrågan behandlas.";ok=false;}
  }
- if(!ok){var f=s.querySelector("[aria-invalid=true]");if(f)f.focus();}
+ if(!ok){track("lead_form_error",{form_page:location.pathname,step:i+1});var f=s.querySelector("[aria-invalid=true]");if(f)f.focus();}
  return ok;
 }
 function go(){
