@@ -3,7 +3,7 @@
 """Bygger avlusa.se till ./dist"""
 import os, json, shutil, html
 from content import ICONS, PESTS, PROPERTY, URGENCY, FAQ, LOCAL
-from seo_content import GUIDES, LOCAL_EXTRA, DATE
+from seo_content import GUIDES, LOCAL_EXTRA, DATE; from nya_guider import NYA; GUIDES = GUIDES + NYA
 from urllib.parse import urlencode, quote
 
 SITE = "https://avlusa.se"
@@ -259,7 +259,7 @@ def kb_index():
                 "/kunskapsbank/", [ld]) + f'''
 <section class="page-hero"><div class="wrap">{c}<p class="eyebrow">Kunskapsbank</p><h1>Kunskapsbank om skadedjur</h1><p class="lede">Identifiering, förebyggande åtgärder och råd om när det är dags att ta hjälp. Skrivet för dig som bor i lägenhet, villa eller fritidshus.</p></div></section>
 <section class="sec sec-tight"><div class="wrap"><h2>Skadedjur</h2><div class="kb">{cards}</div></div></section>
-<section class="sec sec-tight sec-sand"><div class="wrap"><h2>Ansvar, försäkring och kostnad</h2><p>Vem ska betala, vad täcker försäkringen och vad påverkar priset? Guiderna hjälper dig att veta vem du ska kontakta först.</p><div class="kb">{guides}</div></div></section>
+<section class="sec sec-tight sec-sand"><div class="wrap"><h2>Guider</h2><p>Vem ska betala, vad täcker försäkringen och hur blir du av med vanliga skadedjur? Guiderna hjälper dig att veta vad du ska göra först.</p><div class="kb">{guides}</div></div></section>
 <section class="sec sec-tight"><div class="wrap"><h2>Hjälp på din ort</h2><div class="related">{locs}</div></div></section>
 ''' + foot("/#forfragan")
 
