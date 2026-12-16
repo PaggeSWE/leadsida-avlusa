@@ -91,7 +91,7 @@ def foot(cta_href="#forfragan"):
  </div>
 </footer>
 <div class="m-cta"><a class="btn btn-primary" href="{cta_href}">Skicka förfrågan {ARROW}</a></div>
-<script src="/assets/site.js?v=3" defer></script>
+<script src="/assets/site.js?v=4" defer></script>
 </body>
 </html>'''
 
@@ -409,7 +409,7 @@ def privacy():
  <h2>Varför vi behandlar uppgifterna</h2><p>För att ta emot, bedöma och följa upp din förfrågan samt, om en lämplig mottagare finns, förmedla den till ett saneringsföretag. Den rättsliga grunden är ditt samtycke, som du lämnar när du skickar formuläret.</p>
  <h2>Vem vi delar uppgifterna med</h2><p>Med relevanta saneringsföretag när en matchning finns, samt med tekniska leverantörer som hanterar uppgifterna för vår räkning (till exempel för e-post och lagring). Om vi inte hittar en matchning förmedlas inte uppgifterna till något saneringsföretag. Vi delar inte personuppgifter för riktad annonsering.</p>
  <h2>Hur länge vi sparar uppgifterna</h2><p>Uppgifterna sparas i högst tolv månader och raderas därefter.</p>
- <h2>Cookies och spårning</h2><p>Webbplatsen använder inga cookies för spårning eller annonsering. Om vi mäter hur formuläret används sker det utan cookies och utan att du kan identifieras.</p>
+ <h2>Cookies och spårning</h2><p>Webbplatsen använder inga cookies för spårning eller annonsering. Om vi mäter hur formuläret används sker det utan cookies och utan att du kan identifieras.</p><p>Om du kommer till webbplatsen via en Google-annons skickas en anonym signal till Google Ads när du skickar en förfrågan, så att vi kan se om annonserna fungerar. Inga cookies sätts och inga uppgifter från formuläret skickas till Google.</p>
  <h2>Dina rättigheter</h2><p>Du kan när som helst återkalla ditt samtycke och begära att få ta del av, rätta eller radera dina uppgifter genom att mejla <a href="mailto:{CONTACT}">{CONTACT}</a>. Du har också rätt att lämna klagomål till Integritetsskyddsmyndigheten (IMY).</p>
 </article></div>
 ''' + foot("/#forfragan")
