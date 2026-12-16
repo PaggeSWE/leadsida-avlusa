@@ -3,6 +3,7 @@
 """Bygger avlusa.se till ./dist"""
 import os, json, shutil, html
 from content import ICONS, PESTS, PROPERTY, URGENCY, FAQ, LOCAL
+from seo_content import GUIDES, LOCAL_EXTRA, DATE
 from urllib.parse import urlencode, quote
 
 SITE = "https://avlusa.se"
@@ -18,6 +19,8 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dist")
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "src")
 e = html.escape
 P = {p["slug"]: p for p in PESTS}
+LOCAL = list(LOCAL) + LOCAL_EXTRA
+G = {g["slug"]: g for g in GUIDES}
 
 def ico(slug, cls="ico", label=None):
     a = f' role="img" aria-label="{e(label)}"' if label else ' aria-hidden="true"'
@@ -74,7 +77,7 @@ def head(title, desc, path, ld=None, noindex=False):
 
 def foot(cta_href="#forfragan"):
     pests = "".join(f'<li><a href="/kunskapsbank/{p["slug"]}/">{p["name"]}</a></li>' for p in PESTS[:6])
-    locs = "".join(f'<li><a href="/{l["slug"]}/">{l["h1"]}</a></li>' for l in LOCAL)
+    locs = "".join(f'<li><a href="/{l["slug"]}/">{l["h1"]}</a></li>' for l in LOCAL[:6]) + '<li><a href="/orter/">Alla orter</a></li>'
     return f'''</main>
 <footer class="site-footer">
  <div class="wrap">
@@ -249,11 +252,15 @@ ARROW_SMALL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
 def kb_index():
     c, ld = crumbs([("/", "Start"), (None, "Kunskapsbank")])
     cards = "".join(f'<a href="/kunskapsbank/{p["slug"]}/" class="reveal"><div class="kb-art">{ico(p["slug"],"")}</div><div class="kb-body"><span>{p["name"]}</span><h3>{e(p["title"])}</h3></div></a>' for p in PESTS)
+    guides = "".join(f'<a href="/kunskapsbank/{g["slug"]}/" class="reveal"><div class="kb-art">{ico(g.get("icon", g["pest"]),"")}</div><div class="kb-body"><span>Guide</span><h3>{e(g["title"])}</h3></div></a>' for g in GUIDES)
+    locs = "".join(f'<a href="/{l["slug"]}/">{l["h1"]}</a>' for l in LOCAL)
     return head("Kunskapsbank om skadedjur – identifiering och råd | Avlusa",
-                "Lär dig känna igen vanliga skadedjur, vad du kan göra själv och när du behöver professionell hjälp.",
+                "Lär dig känna igen vanliga skadedjur, vem som betalar saneringen, vad försäkringen täcker och när du behöver professionell hjälp.",
                 "/kunskapsbank/", [ld]) + f'''
-<section class="page-hero"><div class="wrap">{c}<p class="eyebrow">Kunskapsbank</p><h1>Kunskapsbank om skadedjur</h1><p class="lede">Identifiering, förebyggande åtgärder och råd om när det är dags att ta hjälp. Skrivet för att du ska kunna fatta rätt beslut.</p></div></section>
-<section class="sec sec-tight"><div class="wrap"><div class="kb">{cards}</div></div></section>
+<section class="page-hero"><div class="wrap">{c}<p class="eyebrow">Kunskapsbank</p><h1>Kunskapsbank om skadedjur</h1><p class="lede">Identifiering, förebyggande åtgärder och råd om när det är dags att ta hjälp. Skrivet för dig som bor i lägenhet, villa eller fritidshus.</p></div></section>
+<section class="sec sec-tight"><div class="wrap"><h2>Skadedjur</h2><div class="kb">{cards}</div></div></section>
+<section class="sec sec-tight sec-sand"><div class="wrap"><h2>Ansvar, försäkring och kostnad</h2><p>Vem ska betala, vad täcker försäkringen och vad påverkar priset? Guiderna hjälper dig att veta vem du ska kontakta först.</p><div class="kb">{guides}</div></div></section>
+<section class="sec sec-tight"><div class="wrap"><h2>Hjälp på din ort</h2><div class="related">{locs}</div></div></section>
 ''' + foot("/#forfragan")
 
 def article(p):
@@ -270,12 +277,18 @@ def article(p):
         url, label, credit = photo_links[p["slug"]]
         body += f'<p class="source-note"><a href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(label)}</a> – {e(credit)}.</p>' 
     art = {"@context":"https://schema.org","@type":"Article","headline":p["title"],"description":p["desc"],"inLanguage":"sv-SE",
-           "author":{"@type":"Organization","name":BRAND},"publisher":{"@type":"Organization","name":BRAND},"mainEntityOfPage":f'{SITE}/kunskapsbank/{p["slug"]}/'}
+           "author":{"@type":"Organization","name":BRAND},"publisher":{"@type":"Organization","name":BRAND,"logo":{"@type":"ImageObject","url":SITE+"/assets/favicon.svg"}},
+           "datePublished":"2026-12-15","dateModified":DATE,"image":SITE+HERO_IMAGE,"mainEntityOfPage":f'{SITE}/kunskapsbank/{p["slug"]}/'}
     rel = "".join(f'<a href="/kunskapsbank/{q["slug"]}/">{q["name"]}</a>' for q in PESTS if q["slug"] != p["slug"])
+    near = [l for l in LOCAL if l["pest"] == p["slug"]] or [l for l in LOCAL if l["pest"] in ("ovriga-skadedjur", "ovrig-sanering")]
+    near_html = "".join(f'<a href="/{l["slug"]}/">{l["h1"]}</a>' for l in near[:8])
+    guide_html = "".join(f'<li><a href="/kunskapsbank/{g["slug"]}/">{e(g["title"])}</a></li>' for g in GUIDES if p["slug"] in g["related"] or g["slug"] in ("vem-betalar-sanering", "forsakring-skadedjur"))
     return head(f'{p["title"]} | Avlusa', p["desc"], f'/kunskapsbank/{p["slug"]}/', [ld, art]) + f'''
 <section class="page-hero"><div class="wrap">{c}<div class="ph-grid"><div><p class="eyebrow">Kunskapsbank</p><h1>{e(p["title"])}</h1><p class="lede">{e(p["desc"])}</p></div><div class="ph-icon">{ico(p["slug"],"")}</div></div></div></section>
 <div class="wrap article-grid">
  <article class="prose">{body}
+  <h2>Bra att veta</h2><ul>{guide_html}</ul>
+  <h2>Hjälp på din ort</h2><div class="related">{near_html}<a href="/orter/">Alla orter</a></div>
   <p class="note">Texten är allmän information och ersätter inte en bedömning på plats. Är du osäker på vad du har hemma – skicka en förfrågan och bifoga gärna bilder.</p>
   <h2>Andra skadedjur</h2><div class="related">{rel}</div>
  </article>
@@ -290,16 +303,58 @@ def local(l):
     body = "".join(f'<h2>{e(h)}</h2>{t}' for h, t in l["body"])
     svc = {"@context":"https://schema.org","@type":"Service","name":l["h1"],"serviceType":"Förmedling av skadedjursbekämpning och sanering",
            "areaServed":{"@type":"City","name":l["city"]},"provider":{"@type":"Organization","name":BRAND,"url":SITE}}
-    others = "".join(f'<a href="/{x["slug"]}/">{x["h1"]}</a>' for x in LOCAL if x["slug"] != l["slug"])
+    same = [x for x in LOCAL if x["slug"] != l["slug"] and x["city"] == l["city"]]
+    rest = [x for x in LOCAL if x["slug"] != l["slug"] and x["city"] != l["city"]]
+    others = "".join(f'<a href="/{x["slug"]}/">{x["h1"]}</a>' for x in same + rest)
     return head(f'{l["h1"]} – skicka en förfrågan | Avlusa', l["lead"], f'/{l["slug"]}/', [ld, svc]) + f'''
 <section class="page-hero"><div class="wrap">{c}<div class="ph-grid"><div><p class="eyebrow">{e(l["city"])}</p><h1>{e(l["h1"])}</h1><p class="lede">{e(l["lead"])}</p></div><div class="ph-icon">{ico(p["slug"],"")}</div></div></div></section>
 <div class="wrap article-grid">
  <article class="prose">{body}
-  <h2>Läs mer</h2><p><a href="/kunskapsbank/{p["slug"]}/">{e(p["title"])}</a></p>
+  <h2>Läs mer</h2><ul><li><a href="/kunskapsbank/{p["slug"]}/">{e(p["title"])}</a></li><li><a href="/kunskapsbank/vem-betalar-sanering/">{e(G["vem-betalar-sanering"]["title"])}</a></li><li><a href="/kunskapsbank/forsakring-skadedjur/">{e(G["forsakring-skadedjur"]["title"])}</a></li></ul>
   <h2>Andra orter</h2><div class="related">{others}</div>
  </article>
  <aside class="aside">{lead_form(p["slug"], heading="Skicka förfrågan i " + l["city"])}</aside>
 </div>
+''' + foot("#forfragan")
+
+# ---------- Guider ----------
+def guide(g):
+    c, ld = crumbs([("/", "Start"), ("/kunskapsbank/", "Kunskapsbank"), (None, g["name"])])
+    body = "".join(f'<h2>{e(h)}</h2>{t}' for h, t in g["sections"])
+    faq = f'<h2>Vanliga frågor</h2><div class="faq">{faq_html(g["faq"])}</div>' if g.get("faq") else ""
+    src = "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener noreferrer">{e(t)}</a></li>' for t, u in g.get("sources", []))
+    art = {"@context":"https://schema.org","@type":"Article","headline":g["title"],"description":g["desc"],"inLanguage":"sv-SE",
+           "author":{"@type":"Organization","name":BRAND,"url":SITE},"publisher":{"@type":"Organization","name":BRAND,"logo":{"@type":"ImageObject","url":SITE+"/assets/favicon.svg"}},
+           "datePublished":DATE,"dateModified":DATE,"image":SITE+HERO_IMAGE,"mainEntityOfPage":f'{SITE}/kunskapsbank/{g["slug"]}/'}
+    pests = "".join(f'<a href="/kunskapsbank/{s}/">{P[s]["name"]}</a>' for s in g["related"])
+    others = "".join(f'<li><a href="/kunskapsbank/{x["slug"]}/">{e(x["title"])}</a></li>' for x in GUIDES if x["slug"] != g["slug"])
+    lds = [ld, art] + ([faq_ld(g["faq"])] if g.get("faq") else [])
+    return head(g.get("seo_title", f'{g["title"]} | Avlusa'), g["desc"], f'/kunskapsbank/{g["slug"]}/', lds) + f'''
+<section class="page-hero"><div class="wrap">{c}<div class="ph-grid"><div><p class="eyebrow">Guide</p><h1>{e(g["title"])}</h1><p class="lede">{e(g["desc"])}</p><p class="source-note">Uppdaterad {DATE}</p></div><div class="ph-icon">{ico(g.get("icon", g["pest"]),"")}</div></div></div></section>
+<div class="wrap article-grid">
+ <article class="prose">{body}
+  {faq}
+  <h2>Källor</h2><ul class="sources">{src}</ul>
+  <p class="note">Texten är allmän information och inte juridisk rådgivning. Villkor skiljer sig mellan försäkringsbolag, hyresvärdar och föreningar – kontrollera alltid vad som gäller för dig.</p>
+  <h2>Fler guider</h2><ul>{others}</ul>
+  <h2>Skadedjur</h2><div class="related">{pests}<a href="/kunskapsbank/">Alla skadedjur</a></div>
+ </article>
+ <aside class="aside">{lead_form(g["pest"], heading="Skicka en förfrågan")}</aside>
+</div>
+''' + foot("#forfragan")
+
+def cities():
+    c, ld = crumbs([("/", "Start"), (None, "Orter")])
+    by = {}
+    for l in LOCAL: by.setdefault(l["city"], []).append(l)
+    rows = "".join(f'<h2>{e(city)}</h2><div class="related">' + "".join(f'<a href="/{l["slug"]}/">{l["h1"]}</a>' for l in ls) + '</div>' for city, ls in by.items())
+    return head("Skadedjursbekämpning och sanering per ort | Avlusa",
+                "Hitta information om skadedjursbekämpning, vägglöss och råttor i din stad och skicka en kostnadsfri förfrågan.",
+                "/orter/", [ld]) + f'''
+<section class="page-hero"><div class="wrap">{c}<p class="eyebrow">Orter</p><h1>Skadedjursbekämpning per ort</h1><p class="lede">Vi tar emot förfrågningar från hela Sverige. Här finns information för några av de största orterna. Tillgången till företag varierar mellan områden.</p></div></section>
+<div class="wrap article-grid"><article class="prose">{rows}
+ <p class="note">Hittar du inte din ort? Skicka en förfrågan ändå – postnumret avgör vilka företag som kan passa.</p>
+</article><aside class="aside">{lead_form()}</aside></div>
 ''' + foot("#forfragan")
 
 # ---------- Om / Integritet / 404 ----------
@@ -371,6 +426,8 @@ def build():
     write("/kunskapsbank/", kb_index())
     for p in PESTS: write(f'/kunskapsbank/{p["slug"]}/', article(p))
     for l in LOCAL: write(f'/{l["slug"]}/', local(l))
+    for g in GUIDES: write(f'/kunskapsbank/{g["slug"]}/', guide(g))
+    write("/orter/", cities())
     write("/om-avlusa/", about())
     write("/integritet/", privacy())
     write("/for-saneringsforetag/", partners())
@@ -378,9 +435,9 @@ def build():
     with open(os.path.join(OUT, "integritet.html"), "w", encoding="utf-8") as f:
         f.write('<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/integritet/"><link rel="canonical" href="https://avlusa.se/integritet/"><title>Integritetspolicy | Avlusa</title><p><a href="/integritet/">Till integritetspolicyn</a></p></html>')
     with open(os.path.join(OUT, "404.html"), "w") as f: f.write(notfound())
-    urls = ["/", "/kunskapsbank/", "/om-avlusa/", "/integritet/", "/for-saneringsforetag/"] + [f'/kunskapsbank/{p["slug"]}/' for p in PESTS] + [f'/{l["slug"]}/' for l in LOCAL]
+    urls = ["/", "/kunskapsbank/", "/om-avlusa/", "/integritet/", "/for-saneringsforetag/"] + [f'/kunskapsbank/{p["slug"]}/' for p in PESTS] + [f'/kunskapsbank/{g["slug"]}/' for g in GUIDES] + [f'/{l["slug"]}/' for l in LOCAL] + ["/orter/"]
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
-        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc></url>" for u in urls) + "</urlset>\n")
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{DATE}</lastmod></url>" for u in urls) + "</urlset>\n")
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
         f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     with open(os.path.join(OUT, "assets", "favicon.svg"), "w") as f:
