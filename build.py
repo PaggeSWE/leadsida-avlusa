@@ -3,7 +3,7 @@
 """Bygger avlusa.se till ./dist"""
 import os, json, shutil, html
 from content import ICONS, PESTS, PROPERTY, URGENCY, FAQ, LOCAL
-from seo_content import GUIDES, LOCAL_EXTRA, DATE; from nya_guider import NYA; GUIDES = GUIDES + NYA
+from seo_content import GUIDES, LOCAL_EXTRA, DATE; from nya_guider import NYA; GUIDES = GUIDES + NYA; from fordjupning import FORDJUP
 from urllib.parse import urlencode, quote
 
 SITE = "https://avlusa.se"
@@ -265,7 +265,7 @@ def kb_index():
 
 def article(p):
     c, ld = crumbs([("/", "Start"), ("/kunskapsbank/", "Kunskapsbank"), (None, p["name"])])
-    body = "".join(f'<h2>{e(h)}</h2>{t}' for h, t in p["sections"])
+    x = FORDJUP.get(p["slug"], {}); body = "".join(f'<h2>{e(h)}</h2>{t}' for h, t in p["sections"] + x.get("sections", [])) + (f'<h2>Vanliga frågor</h2><div class="faq">{faq_html(x["faq"])}</div>' if x.get("faq") else "") + (('<h2>Källor</h2><ul class="sources">' + "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener noreferrer">{e(t)}</a></li>' for t, u in x["sources"]) + '</ul>') if x.get("sources") else "")
     if p["slug"] == "vaggloss":
         body = f'<figure class="article-photo"><img src="{MATTRESS_IMAGE}" width="1440" height="960" alt="Madrassöm inspekteras med ficklampa" loading="lazy" decoding="async"><figcaption>Illustrationsbild – inspektion av en madrass, inte ett foto av vägglöss.</figcaption></figure>' + body
     photo_links = {
@@ -283,7 +283,7 @@ def article(p):
     near = [l for l in LOCAL if l["pest"] == p["slug"]] or [l for l in LOCAL if l["pest"] in ("ovriga-skadedjur", "ovrig-sanering")]
     near_html = "".join(f'<a href="/{l["slug"]}/">{l["h1"]}</a>' for l in near[:8])
     guide_html = "".join(f'<li><a href="/kunskapsbank/{g["slug"]}/">{e(g["title"])}</a></li>' for g in GUIDES if p["slug"] in g["related"] or g["slug"] in ("vem-betalar-sanering", "forsakring-skadedjur"))
-    return head(f'{p["title"]} | Avlusa', p["desc"], f'/kunskapsbank/{p["slug"]}/', [ld, art]) + f'''
+    return head(f'{p["title"]} | Avlusa', p["desc"], f'/kunskapsbank/{p["slug"]}/', [ld, art] + ([faq_ld(x["faq"])] if x.get("faq") else [])) + f'''
 <section class="page-hero"><div class="wrap">{c}<div class="ph-grid"><div><p class="eyebrow">Kunskapsbank</p><h1>{e(p["title"])}</h1><p class="lede">{e(p["desc"])}</p></div><div class="ph-icon">{ico(p["slug"],"")}</div></div></div></section>
 <div class="wrap article-grid">
  <article class="prose">{body}
