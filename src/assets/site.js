@@ -3,7 +3,16 @@
 var WEBHOOK="https://vapelarm.app.n8n.cloud/webhook/leadsidor";
 document.documentElement.classList.remove("no-js");
 window.dataLayer=window.dataLayer||[];
-function track(ev,data){var o={event:ev};for(var k in data)o[k]=data[k];window.dataLayer.push(o);beacon(ev,data);}
+function track(ev,data){var o={event:ev};for(var k in data)o[k]=data[k];window.dataLayer.push(o);beacon(ev,data);if(ev==="lead_submit")adsConversion();}
+/* Google Ads-konvertering: laddas bara för besökare som kommer via en Google-annons (gclid/gbraid/wbraid i adressen).
+   Samtycke nekat som standard: inga cookies sätts, inga personuppgifter skickas, bara en anonym signal när förfrågan skickats. */
+var ADS_ID="AW-11159172137",ADS_KONV=ADS_ID+"/5fOlCIiAgc4dEKnojckp",adsOn=false;
+function gtag(){window.dataLayer.push(arguments);}
+(function(){if(!/(^|\.)avlusa\.se$/.test(location.hostname)||!/[?&](gclid|gbraid|wbraid)=/.test(location.search))return;
+ gtag("consent","default",{ad_storage:"denied",analytics_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+ gtag("set","ads_data_redaction",true);gtag("js",new Date());gtag("config",ADS_ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+ var sc=document.createElement("script");sc.async=true;sc.src="https://www.googletagmanager.com/gtag/js?id="+ADS_ID;document.head.appendChild(sc);adsOn=true;})();
+function adsConversion(){if(!adsOn)return;try{gtag("event","conversion",{send_to:ADS_KONV});}catch(x){}}
 /* Anonym formulärmätning till separat n8n-mål (inte lead-webhooken): inga cookies, ingen lagring i webbläsaren, inga personuppgifter. Skickas bara från avlusa.se. */
 var MATNING="https://vapelarm.app.n8n.cloud/webhook/avlusa-matning",MATN={lead_form_view:"view",lead_form_start:"start",lead_form_step:"step",lead_form_error:"error",lead_submit:"submit"};
 function beacon(ev,data){var e=MATN[ev];if(!e||!/(^|\.)avlusa\.se$/.test(location.hostname)||!window.fetch)return;var st=(data&&data.step)||(e==="start"?1:e==="submit"?5:0);try{fetch(MATNING+"?e="+e+"&s="+st,{mode:"no-cors",keepalive:true,credentials:"omit"}).catch(function(){});}catch(x){}}
