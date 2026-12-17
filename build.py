@@ -20,7 +20,7 @@ SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "src")
 e = html.escape
 P = {p["slug"]: p for p in PESTS}
 LOCAL = list(LOCAL) + LOCAL_EXTRA
-G = {g["slug"]: g for g in GUIDES}
+G = {g["slug"]: g for g in GUIDES}; SEO_T = {"vaggloss": "Vägglöss – bett, tecken och hur du blir av med dem | Avlusa", "rattor-och-moss": "Råttor och möss – tecken, spillning och bekämpning | Avlusa", "silverfiskar": "Silverfiskar – så blir du av med dem i badrummet | Avlusa", "palsangrar": "Pälsängrar – larver, tecken och så blir du av med dem | Avlusa", "mott-och-mal": "Mal i garderoben och mott i skafferiet – så gör du | Avlusa", "loppor": "Loppor i hemmet – loppbett, orsaker och åtgärder | Avlusa"}
 
 def ico(slug, cls="ico", label=None):
     a = f' role="img" aria-label="{e(label)}"' if label else ' aria-hidden="true"'
@@ -283,7 +283,7 @@ def article(p):
     near = [l for l in LOCAL if l["pest"] == p["slug"]] or [l for l in LOCAL if l["pest"] in ("ovriga-skadedjur", "ovrig-sanering")]
     near_html = "".join(f'<a href="/{l["slug"]}/">{l["h1"]}</a>' for l in near[:8])
     guide_html = "".join(f'<li><a href="/kunskapsbank/{g["slug"]}/">{e(g["title"])}</a></li>' for g in GUIDES if p["slug"] in g["related"] or g["slug"] in ("vem-betalar-sanering", "forsakring-skadedjur"))
-    return head(f'{p["title"]} | Avlusa', p["desc"], f'/kunskapsbank/{p["slug"]}/', [ld, art] + ([faq_ld(x["faq"])] if x.get("faq") else [])) + f'''
+    return head(SEO_T.get(p["slug"], f'{p["title"]} | Avlusa'), p["desc"], f'/kunskapsbank/{p["slug"]}/', [ld, art] + ([faq_ld(x["faq"])] if x.get("faq") else [])) + f'''
 <section class="page-hero"><div class="wrap">{c}<div class="ph-grid"><div><p class="eyebrow">Kunskapsbank</p><h1>{e(p["title"])}</h1><p class="lede">{e(p["desc"])}</p></div><div class="ph-icon">{ico(p["slug"],"")}</div></div></div></section>
 <div class="wrap article-grid">
  <article class="prose">{body}
