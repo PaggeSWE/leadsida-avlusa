@@ -3,7 +3,7 @@
 """Bygger avlusa.se till ./dist"""
 import os, json, shutil, html
 from content import ICONS, PESTS, PROPERTY, URGENCY, FAQ, LOCAL
-from seo_content import GUIDES, LOCAL_EXTRA, DATE; from nya_guider import NYA; GUIDES = GUIDES + NYA; from fordjupning import FORDJUP
+from seo_content import GUIDES, LOCAL_EXTRA, DATE; from nya_guider import NYA; GUIDES = GUIDES + NYA; from fordjupning import FORDJUP; from innehall2 import NYA2, FORDJUP2, LOKALT, ortlankar; GUIDES = GUIDES + NYA2; FORDJUP.update(FORDJUP2)
 from urllib.parse import urlencode, quote
 
 SITE = "https://avlusa.se"
@@ -300,7 +300,7 @@ def article(p):
 def local(l):
     p = P[l["pest"]]
     c, ld = crumbs([("/", "Start"), (None, l["h1"])])
-    body = "".join(f'<h2>{e(h)}</h2>{t}' for h, t in l["body"])
+    body = "".join(f'<h2>{e(h)}</h2>{t}' for h, t in l["body"] + LOKALT.get(l["city"], []))
     svc = {"@context":"https://schema.org","@type":"Service","name":l["h1"],"serviceType":"Förmedling av skadedjursbekämpning och sanering",
            "areaServed":{"@type":"City","name":l["city"]},"provider":{"@type":"Organization","name":BRAND,"url":SITE}}
     same = [x for x in LOCAL if x["slug"] != l["slug"] and x["city"] == l["city"]]
@@ -310,7 +310,7 @@ def local(l):
 <section class="page-hero"><div class="wrap">{c}<div class="ph-grid"><div><p class="eyebrow">{e(l["city"])}</p><h1>{e(l["h1"])}</h1><p class="lede">{e(l["lead"])}</p></div><div class="ph-icon">{ico(p["slug"],"")}</div></div></div></section>
 <div class="wrap article-grid">
  <article class="prose">{body}
-  <h2>Läs mer</h2><ul><li><a href="/kunskapsbank/{p["slug"]}/">{e(p["title"])}</a></li><li><a href="/kunskapsbank/vem-betalar-sanering/">{e(G["vem-betalar-sanering"]["title"])}</a></li><li><a href="/kunskapsbank/forsakring-skadedjur/">{e(G["forsakring-skadedjur"]["title"])}</a></li></ul>
+  <h2>Läs mer</h2><ul><li><a href="/kunskapsbank/{p["slug"]}/">{e(p["title"])}</a></li><li><a href="/kunskapsbank/vem-betalar-sanering/">{e(G["vem-betalar-sanering"]["title"])}</a></li><li><a href="/kunskapsbank/forsakring-skadedjur/">{e(G["forsakring-skadedjur"]["title"])}</a></li><li><a href="/kunskapsbank/identifiera-skadedjur/">{e(G["identifiera-skadedjur"]["title"])}</a></li><li><a href="/kunskapsbank/skadedjur-brf-och-fastighetsagare/">{e(G["skadedjur-brf-och-fastighetsagare"]["title"])}</a></li></ul>
   <h2>Andra orter</h2><div class="related">{others}</div>
  </article>
  <aside class="aside">{lead_form(p["slug"], heading="Skicka förfrågan i " + l["city"])}</aside>
@@ -337,7 +337,7 @@ def guide(g):
   <h2>Källor</h2><ul class="sources">{src}</ul>
   <p class="note">Texten är allmän information och inte juridisk rådgivning. Villkor skiljer sig mellan försäkringsbolag, hyresvärdar och föreningar – kontrollera alltid vad som gäller för dig.</p>
   <h2>Fler guider</h2><ul>{others}</ul>
-  <h2>Skadedjur</h2><div class="related">{pests}<a href="/kunskapsbank/">Alla skadedjur</a></div>
+  <h2>Skadedjur</h2><div class="related">{pests}<a href="/kunskapsbank/">Alla skadedjur</a></div><h2>Hjälp på din ort</h2><div class="related">{ortlankar(g["related"], LOCAL)}</div>
  </article>
  <aside class="aside">{lead_form(g["pest"], heading="Skicka en förfrågan")}</aside>
 </div>
