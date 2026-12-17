@@ -442,7 +442,7 @@ def build():
         f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     with open(os.path.join(OUT, "assets", "favicon.svg"), "w") as f:
         f.write(LOGO.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"'))
-    print("klart:", len(urls), "sidor")
+    from epost_logga import skriv; skriv(OUT); print("klart:", len(urls), "sidor")
 
 if __name__ == "__main__":
     build()
