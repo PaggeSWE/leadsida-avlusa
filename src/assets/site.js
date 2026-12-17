@@ -138,7 +138,7 @@ if(fileIn)fileIn.addEventListener("change",function(){
  fileIn.value="";
 });
 
-function submit(){
+function kalla(){var q=location.search;if(/[?&](gclid|gbraid|wbraid|msclkid)=/.test(q)||/[?&]utm_medium=(cpc|ppc|paid)/i.test(q))return "annons";var r=document.referrer,h;if(!r)return "direkt";try{h=new URL(r).hostname;}catch(x){return "okand";}if(/(^|[.])avlusa[.]se$/.test(h))return "intern";if(/(^|[.])google[.]/.test(h))return "google-organisk";if(/(^|[.])bing[.]com$/.test(h))return "bing-organisk";if(/duckduckgo|yahoo|ecosia|yandex|startpage|qwant/.test(h))return "annan-sokmotor";return "hanvisning";}function submit(){
  if(sending)return;
  if(pendingImages){status.textContent="Vänta tills bilderna har bearbetats.";return;}
  sending=true;
@@ -148,7 +148,7 @@ function submit(){
  d.bransch=p?p.getAttribute("data-label"):"Skadedjur";
  d.ort=d.postnummer;
  d.domain=location.hostname||"avlusa.se";
- d.sida=location.pathname;
+ d.sida=location.pathname;d.kalla=kalla();
  d.bilder=images;
  next.disabled=true;back.disabled=true;next.querySelector("span").textContent="Skickar…";
  fetch(WEBHOOK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)})
