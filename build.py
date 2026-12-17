@@ -260,7 +260,7 @@ def kb_index():
 <section class="page-hero"><div class="wrap">{c}<p class="eyebrow">Kunskapsbank</p><h1>Kunskapsbank om skadedjur</h1><p class="lede">Identifiering, förebyggande åtgärder och råd om när det är dags att ta hjälp. Skrivet för dig som bor i lägenhet, villa eller fritidshus.</p></div></section>
 <section class="sec sec-tight"><div class="wrap"><h2>Skadedjur</h2><div class="kb">{cards}</div></div></section>
 <section class="sec sec-tight sec-sand"><div class="wrap"><h2>Guider</h2><p>Vem ska betala, vad täcker försäkringen och hur blir du av med vanliga skadedjur? Guiderna hjälper dig att veta vad du ska göra först.</p><div class="kb">{guides}</div></div></section>
-<section class="sec sec-tight"><div class="wrap"><h2>Hjälp på din ort</h2><div class="related">{locs}</div></div></section>
+<section class="sec sec-tight"><div class="wrap"><h2>Hjälp på din ort</h2><div class="related">{locs}</div></div></section><section class="sec sec-tight sec-sand"><div class="wrap" style="max-width:680px">{lead_form(heading="Behöver du hjälp? Skicka en förfrågan")}</div></section>
 ''' + foot("/#forfragan")
 
 def article(p):
@@ -401,7 +401,7 @@ def partners():
 
 def privacy():
     c, ld = crumbs([("/", "Start"), (None, "Integritetspolicy")])
-    return head("Integritetspolicy | Avlusa", "Så hanterar Avlusa personuppgifter när du skickar en förfrågan.", "/integritet/", [ld]) + f'''
+    return head("Integritetspolicy | Avlusa", "Så hanterar Avlusa personuppgifter när du skickar en förfrågan: vilka uppgifter vi sparar, varför, hur länge och vem vi delar dem med.", "/integritet/", [ld]) + f'''
 <section class="page-hero"><div class="wrap">{c}<h1>Integritetspolicy</h1><p class="lede">Så hanterar vi dina personuppgifter när du skickar en förfrågan via Avlusa.</p></div></section>
 <div class="wrap" style="padding:56px 24px 96px"><article class="prose">
  <h2>Personuppgiftsansvarig</h2><p>Personuppgiftsansvarig för Avlusa är Pascal Håkansson. Kontakt: <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>
