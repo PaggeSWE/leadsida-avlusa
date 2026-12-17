@@ -91,7 +91,7 @@ def foot(cta_href="#forfragan"):
  </div>
 </footer>
 <div class="m-cta"><a class="btn btn-primary" href="{cta_href}">Skicka förfrågan {ARROW}</a></div>
-<script src="/assets/site.js?v=4" defer></script>
+<script src="/assets/site.js?v=5" defer></script>
 </body>
 </html>'''
 
@@ -138,7 +138,7 @@ def lead_form(pest=None, compact=False, heading="Skicka en förfrågan"):
 def crumbs(items):
     li = "".join(f'<li><a href="{h}">{e(t)}</a></li>' if h else f'<li aria-current="page">{e(t)}</li>' for h, t in items)
     ld = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
-        {"@type":"ListItem","position":i+1,"name":t,"item":SITE+(h or "")} for i,(h,t) in enumerate(items)]}
+        {"@type":"ListItem","position":i+1,"name":t,**({"item":SITE+h} if h else {})} for i,(h,t) in enumerate(items)]}
     return f'<nav class="crumbs" aria-label="Brödsmulor"><ol>{li}</ol></nav>', ld
 
 def faq_html(items):
@@ -405,7 +405,7 @@ def privacy():
 <section class="page-hero"><div class="wrap">{c}<h1>Integritetspolicy</h1><p class="lede">Så hanterar vi dina personuppgifter när du skickar en förfrågan via Avlusa.</p></div></section>
 <div class="wrap" style="padding:56px 24px 96px"><article class="prose">
  <h2>Personuppgiftsansvarig</h2><p>Personuppgiftsansvarig för Avlusa är Pascal Håkansson. Kontakt: <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>
- <h2>Vilka uppgifter vi samlar in</h2><p>Namn, telefonnummer och/eller e-postadress, postnummer, typ av skadedjur, typ av fastighet, hur akut ärendet är, din beskrivning och eventuella bilder du väljer att bifoga.</p>
+ <h2>Vilka uppgifter vi samlar in</h2><p>Namn, telefonnummer och/eller e-postadress, postnummer, typ av skadedjur, typ av fastighet, hur akut ärendet är, din beskrivning och eventuella bilder du väljer att bifoga. Vi sparar också vilken sida förfrågan skickades från och vilken typ av källa besöket kom från (till exempel Google-sökning, annons eller direktbesök), så att vi kan se vilka sidor som hjälper besökare. Vi sparar inte din fullständiga webbhistorik eller IP-adress.</p>
  <h2>Varför vi behandlar uppgifterna</h2><p>För att ta emot, bedöma och följa upp din förfrågan samt, om en lämplig mottagare finns, förmedla den till ett saneringsföretag. Den rättsliga grunden är ditt samtycke, som du lämnar när du skickar formuläret.</p>
  <h2>Vem vi delar uppgifterna med</h2><p>Med relevanta saneringsföretag när en matchning finns, samt med tekniska leverantörer som hanterar uppgifterna för vår räkning (till exempel för e-post och lagring). Om vi inte hittar en matchning förmedlas inte uppgifterna till något saneringsföretag. Vi delar inte personuppgifter för riktad annonsering.</p>
  <h2>Hur länge vi sparar uppgifterna</h2><p>Uppgifterna sparas i högst tolv månader och raderas därefter.</p>
