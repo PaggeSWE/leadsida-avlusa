@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm");
 const code=fs.readFileSync(require("node:path").join(__dirname,"../src/assets/site.js"),"utf8");
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function fixture({fail=false,query=""}={}){
+function fixture({fail=false,query="",referrer=""}={}){
  function elem(props={}){
   const events={},attr=new Map();
   return {events,hidden:false,disabled:false,checked:false,textContent:"",value:"",style:{},className:"",
@@ -31,13 +31,14 @@ function fixture({fail=false,query=""}={}){
  });
  Object.defineProperty(form,"innerHTML",{set(v){done=v.includes("Tack, din förfrågan är skickad");}});
  const document={
+  referrer,createElement:()=>elem(),head:{appendChild(){}},
   documentElement:{classList:{remove(){}}},
   getElementById(s){return s==="lead"?form:fields[s]||null;},
   querySelector(s){return ({".lead-card":elem({getBoundingClientRect:()=>({top:1}),scrollIntoView(){}}),".progress-bar span":bar,".progress-label":label,".progress":progress})[s]||null;},
   querySelectorAll:()=>[]
  };
  const win={addEventListener(){},scrollY:0,innerHeight:900};
- const context={window:win,document,URLSearchParams,location:{search:query,pathname:"/",hostname:"avlusa.se"},setTimeout,clearTimeout,console,
+ const context={window:win,document,URL,URLSearchParams,location:{search:query,pathname:"/",hostname:"avlusa.se"},setTimeout,clearTimeout,console,
   FormData:class {constructor(){this.v={webbplats:"",skadedjur:pest.value,fastighet:prop.value,akut:urg.value,postnummer:post.value,meddelande:besk.value,namn:namn.value,telefon:tel.value,epost:ep.value,samtycke:consent.value}}forEach(f){Object.entries(this.v).forEach(([k,v])=>f(v,k));}},
   fetch:async(url,request)=>{posts.push({url,request});return {ok:!fail};}
  };
@@ -65,13 +66,20 @@ async function fill(x){
  const x=fixture({query:'?skadedjur=%22%5D'});await fill(x);
  assert.equal(x.posts.length,1,"double-submit protection");
  const d=JSON.parse(x.posts[0].request.body);
- assert.deepEqual(Object.keys(d).sort(),["webbplats","skadedjur","fastighet","akut","postnummer","meddelande","namn","telefon","epost","samtycke","bransch","ort","domain","sida","bilder"].sort());
- assert.equal(d.ort,"123 45");assert.equal(d.bransch,"Vägglöss");assert.equal(d.domain,"avlusa.se");
+ assert.deepEqual(Object.keys(d).sort(),["webbplats","skadedjur","fastighet","akut","postnummer","meddelande","namn","telefon","epost","samtycke","bransch","ort","domain","sida","kalla","bilder"].sort());
+ assert.equal(d.ort,"123 45");assert.equal(d.bransch,"Vägglöss");assert.equal(d.domain,"avlusa.se");assert.equal(d.kalla,"direkt");
  assert.equal(x.done(),true);
  assert.equal(x.events.filter(v=>v.event==="lead_submit").length,1);
  for(const ev of x.events)for(const key of ["namn","epost","telefon","meddelande","postnummer","bilder"])assert.equal(key in ev,false);
+ const organic=fixture({referrer:"https://www.google.se/search?q=privat"});await fill(organic);
+ assert.equal(JSON.parse(organic.posts[0].request.body).kalla,"google-organisk");
+ assert.ok(!organic.posts[0].request.body.includes("q=privat"));
+ const paid=fixture({query:"?gclid=synthetic-secret",referrer:"https://www.google.se/"});await fill(paid);
+ assert.equal(JSON.parse(paid.posts[0].request.body).kalla,"annons");
+ assert.ok(!paid.posts[0].request.body.includes("synthetic-secret"));
  const y=fixture({fail:true});await fill(y);
  assert.equal(y.done(),false);assert.equal(y.next.disabled,false);assert.equal(y.back.disabled,false);
  assert.match(y.fstatus.textContent,/Något gick fel/);assert.equal(y.events.filter(v=>v.event==="lead_submit").length,0);
  console.log("Form control flow, payload keys, duplicate-submit protection, consent, error recovery and event privacy passed (mocked DOM/fetch).");
 })().catch(err=>{console.error(err);process.exit(1);})
+

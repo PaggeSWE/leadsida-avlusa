@@ -26,10 +26,10 @@ NYA = [
   "desc":"Kliande bett på ben och midja på våren kan komma från fågelloppor. Så hittar du källan, tar bort gamla fågelbon på rätt sätt och blir av med lopporna.",
   "related":["loppor","vaggloss","ovriga-skadedjur"],
   "sections":[
-   ("Var kommer fågelloppor ifrån?","<p>Fågelloppor kommer alltid från ett fågelbo. De övervintrar i gamla bon, till exempel i holkar, under takfoten, i ventiler eller på vinden. På våren, när det blir varmare eller när någon rör vid boet, kryper de ut och hoppar på den som kommer nära – fåglar, katter, hundar eller människor.</p>"),
-   ("Hur ser betten ut?","<p>Betten sitter ofta på benen och runt midjan. De ger röda, kliande knottror, ibland med ett litet sår i mitten och flera bett i rad. Människor reagerar mycket olika: vissa får kraftig klåda länge, andra märker nästan ingenting. Fågelloppor kan inte föröka sig på människor, och i Skandinavien sprider loppor inte sjukdomar.</p>"),
+   ("Var kommer fågelloppor ifrån?","<p>Fågelloppor är knutna till fågelbon. De övervintrar i gamla bon, till exempel i holkar, under takfoten, i ventiler eller på vinden. På våren, när det blir varmare eller när någon rör vid boet, kryper de ut och hoppar på den som kommer nära – fåglar, katter, hundar eller människor.</p>"),
+   ("Hur ser betten ut?","<p>Betten sitter ofta på benen och runt midjan. De ger röda, kliande knottror, ibland med ett litet sår i mitten och flera bett i rad. Människor reagerar mycket olika: vissa får kraftig klåda länge, andra märker nästan ingenting. Fågelloppor kan inte föröka sig på människor.</p>"),
    ("Så blir du av med dem","<ul><li>Leta upp boet som lopporna kommer ifrån. Utan att källan tas bort fortsätter problemet.</li><li>Ta bort gamla, tomma bon utanför häckningstiden, helst på hösten eller vintern. Använd regnkläder och handskar så att lopporna inte kryper in under kläderna.</li><li>Lägg boet direkt i en plastpåse, knyt ihop den och släng den.</li><li>Dammsug mattor, sängar, golvlister och ventiler noga inomhus och släng påsen efteråt.</li><li>Ta bort loppor från husdjur som har varit nära boet.</li></ul>"),
-   ("Fågelbon är skyddade","<p>Vilda fåglars bon och ägg är skyddade enligt artskyddsförordningen. Ett bo som används får du i regel inte ta bort under häckningstiden. Ta därför bort gamla bon innan fåglarna kommer tillbaka på våren och sätt upp nät eller annat skydd där du inte vill att de ska bygga. Är du osäker på vad som gäller kan du fråga länsstyrelsen.</p>"),
+   ("Fågelbon är skyddade","<p>Vilda fåglars bon och ägg är skyddade enligt artskyddsförordningen. Ett bo som används får du i regel inte ta bort under häckningstiden. Kontrollera alltid vad som gäller för boet och arten innan det tas bort eller tillträdet spärras. Är du osäker på vad som gäller kan du fråga länsstyrelsen.</p>"),
    ("När behöver du hjälp?","<p>Sitter boet svåråtkomligt, till exempel i ett ventilationsrör, under taket eller i en vägg, eller fortsätter betten trots att du har städat, kan ett saneringsföretag hitta källan, ta bort boet på ett säkert sätt och behandla platsen. I flerbostadshus är det oftast fastighetsägaren som ansvarar för fågelbon i fasad och tak.</p>"),
   ],
   "faq":[
@@ -38,7 +38,7 @@ NYA = [
    ("Behöver jag söka vård för loppbett?","Oftast inte. Betten går över av sig själva. Kontakta vården om du är osäker på vad det är eller får kraftiga reaktioner."),
   ],
   "sources":[("1177: Loppbett","https://www.1177.se/olyckor--skador/bett-stick-och-vaxter/loppbett/"),
-             ("Folkehelseinstituttet: Fugleloppe","https://fhi.no/sk/skadedyrhandboka/smadyr-andre/fugleloppehonseloppe"),
+             ("Folkehelseinstituttet: Fugleloppe","https://www.fhi.no/sk/skadedyrhandboka/smadyr-andre/fugleloppe/"),
              ("Länsstyrelsen Västra Götaland: Se upp för oönskade fågelbon","https://www.lansstyrelsen.se/vastra-gotaland/om-oss/nyheter-och-press/nyheter---vastra-gotaland/2026-06-30-se-upp-for-oonskade-fagelbon---i-forvag.html"),
              ("Malmö stad: Förebygga störningar från fåglar","https://malmo.se/For-foretag-och-verksamheter/For-fastighetsagare/Skotsel-och-underhall-av-din-fastighet/Miljon-runt-din-fastighet/Forebygga-storningar-fran-faglar.html")]},
 
@@ -83,3 +83,4 @@ NYA = [
              ("Folkehelseinstituttet: Melmott","https://www.fhi.no/sk/skadedyrveilederen/moll-og-sommerfugler/melmoll/"),
              ("Rentokil: Skadedjur i maten","https://www.rentokil.com/se/tjanster/skadedjursbekampning/skadejur-i-maten/hemservice")]},
 ]
+
