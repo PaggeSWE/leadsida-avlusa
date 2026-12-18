@@ -1,5 +1,5 @@
 """Static launch checks. These tests never contact the live webhook."""
-import unittest, sys, tempfile, json
+import unittest, sys, tempfile, json, re, html
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
@@ -53,8 +53,24 @@ class BuildChecks(unittest.TestCase):
                         self.assertNotIn("Vi bygger just nu vårt företagsnätverk",page.read_text())
                 self.assertIn('Om vi inte hittar ett lämpligt företag kan förfrågan inte förmedlas.',(root/'index.html').read_text())
                 self.assertGreater((root/'assets/images/madrassinspektion.webp').stat().st_size,10000)
+                ident=(root/'kunskapsbank/identifiera-skadedjur/index.html').read_text()
+                self.assertEqual(ident.count('class="species-photo"'),len(build.PHOTOS))
+                for key, slug, name, latin, features, original, author, license_name, license_url, width, height in build.PHOTOS:
+                    self.assertTrue((root/f'assets/images/skadedjur/{key}.webp').exists())
+                    self.assertIn(license_url,ident)
+                    self.assertIn(author,ident)
+                    article=(root/f'kunskapsbank/{slug}/index.html').read_text()
+                    self.assertIn(f'/assets/images/skadedjur/{key}.webp',article)
+                for local in build.LOCAL:
+                    slug=local['slug']
+                    if slug in build.LOCAL_DETAIL:
+                        t=" ".join(h+" "+re.sub(r"<[^>]+>"," ",v) for h,v in local['body']+build.LOCAL_DETAIL[slug])
+                        self.assertGreaterEqual(len(html.unescape(t).split()),300,slug)
+                self.assertIn('https://avlusa.se/kunskapsbank/skadedjur-pa-varen/',[x[0].text for x in urls])
+                self.assertIn('/kunskapsbank/skadedjur-pa-varen/',(root/'kunskapsbank/getingar/index.html').read_text())
                 self.assertIn('mailto:info@avlusa.se?subject=',(root/'for-saneringsforetag/index.html').read_text())
                 self.assertIn('url=/integritet/',(root/'integritet.html').read_text())
             finally: build.OUT=old
 
 if __name__=='__main__': unittest.main()
+

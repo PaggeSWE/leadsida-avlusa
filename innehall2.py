@@ -17,11 +17,11 @@ IDENT = {
   ("Börja med var du hittade det",
    "<p>Platsen säger ofta mer än själva djuret. De flesta skadedjur i hemmet håller sig till miljöer där de hittar mat, fukt eller värme. Utgå från platsen och jämför sedan med storlek och utseende.</p>"
    "<table><thead><tr><th>Var</th><th>Vanligast</th><th>Det här ser du</th></tr></thead><tbody>"
-   f"<tr><td>Sängen, soffan</td><td>{_lank('vaggloss','Vägglöss')}, {_lank('loppor','loppor')}</td><td>Kliande bett, ofta i rader eller grupper. Små svarta prickar och blodfläckar på lakan, tomma skal i sömmar och springor.</td></tr>"
+   f"<tr><td>Sängen, soffan</td><td>{_lank('vaggloss','Vägglöss')}, {_lank('loppor','loppor')}</td><td>Bett kan ha många orsaker. Små svarta prickar och blodfläckar på lakan, tomma skal i sömmar och springor.</td></tr>"
    f"<tr><td>Badrum, tvättstuga, fuktig källare</td><td>{_lank('silverfiskar','Silverfisk')}, {_lank('langsprotad-silverfisk','långsprötad silverfisk')}</td><td>Silvriga eller grå, avlånga insekter som springer iväg när du tänder ljuset.</td></tr>"
    f"<tr><td>Kök och skafferi</td><td>{_lank('skadedjur-i-skafferiet','Mjölbaggar och mott')}, {_lank('kackerlackor','kackerlackor')}, {_lank('myror','myror')}, {_lank('rattor-och-moss','möss')}</td><td>Spinn och larver i mjöl och gryn, små fjärilar som flyger i köket, bruna insekter bakom spis och diskmaskin, myrstigar eller spillning i lådor.</td></tr>"
    f"<tr><td>Garderob, mattor, ulltextilier</td><td>{_lank('palsangrar','Pälsängrar')}, {_lank('mott-och-mal','klädesmal')}</td><td>Små hål i ull och päls, håriga larver eller larvskinn, små gula fjärilar i mörka utrymmen.</td></tr>"
-   f"<tr><td>Väggar, bjälklag, vind</td><td>{_lank('moss-i-vaggarna','Möss och råttor')}, {_lank('getingar','getingar')}, {_lank('husbock','husbock')}</td><td>Gnag- och prassellud kvällstid, spillning, ett grått pappersbo eller ovala hål med ljust borrmjöl i trä.</td></tr>"
+   f"<tr><td>Väggar, bjälklag, vind</td><td>{_lank('moss-i-vaggarna','Möss och råttor')}, {_lank('getingar','getingar')}, {_lank('husbock','husbock')}</td><td>Gnag- och prasselljud kvällstid, spillning, ett grått pappersbo eller ovala hål med ljust borrmjöl i trä.</td></tr>"
    f"<tr><td>Nära fågelbon, fönster och ventiler</td><td>{_lank('fagelloppor','Fågelloppor')}</td><td>Bett efter att fåglar har lämnat ett bo vid fasaden, under taket eller i en ventil.</td></tr>"
    "</tbody></table>"),
   ("Jämför storlek och utseende",
@@ -39,7 +39,7 @@ IDENT = {
    f"<p>Ser du runda hål på 1–2 mm i möbler eller trägolv är det oftare en trägnagare än husbock. Om du är osäker, läs mer om {_lank('husbock','husbock')} eller skicka en bild.</p>"),
   ("Spår när du inte ser själva djuret",
    "<ul>"
-   f"<li><b>Bett på huden:</b> bett i rader eller grupper på kroppen efter natten tyder på vägglöss; bett runt anklar och ben oftare på loppor. Läs {_lank('bett-pa-kroppen','Bett på kroppen')}.</li>"
+   f"<li><b>Bett på huden:</b> bett kan uppstå av flera olika orsaker. Utseende eller placering räcker inte för att avgöra om det är vägglöss eller loppor. Läs {_lank('bett-pa-kroppen','Bett på kroppen')}.</li>"
    f"<li><b>Spillning:</b> musspillning är cirka 3–6 mm, mörk och spetsig i ändarna. Råttspillning är tydligt större. Läs {_lank('rattor-och-moss','Råttor och möss')}.</li>"
    "<li><b>Små svarta prickar på madrass och lakan:</b> spillning från vägglöss.</li>"
    "<li><b>Hål i ylle, päls och mattor:</b> klädesmal eller pälsängrar. Malens larver lämnar spinn och små korn; pälsängerns larver lämnar håriga larvskinn.</li>"
@@ -51,17 +51,17 @@ IDENT = {
    "<p>En del fynd ser oroande ut men kräver ingen sanering. Markkackerlackan (<i>Ectobius lapponicus</i>) lever utomhus och förirrar sig ofta in, men bildar inga fasta bestånd inomhus och gör ingen skada. Den är 8–13 mm, ljusbrun, och hanarna flyger gärna. Hittar du enstaka kackerlackor nära fönster eller dörrar på sommaren, och inga i köket på natten, är det ofta den. Skicka en bild om du är osäker.</p>"
    "<p>Vanlig silverfisk är ofarlig och försvinner ofta när fukten åtgärdas. Långsprötad silverfisk sprider sig däremot lättare mellan lägenheter och kan behöva hjälp i flerbostadshus.</p>"),
   ("Så tar du en bild som går att bedöma",
-   "<ol><li>Fånga djuret i en burk eller på tejp. Ett dött exemplar går också bra.</li>"
+   "<ol><li>Fotografera djuret utan att röra det om det kan göras säkert. Ett dött exemplar kan också fotograferas.</li>"
    "<li>Lägg ett mynt eller en linjal bredvid så att storleken syns.</li>"
    "<li>Fotografera ovanifrån och från sidan i bra ljus, utan blixt om det går.</li>"
-   "<li>Ta också en bild på platsen och på spåren: spillning, hål, bett eller borrmjöl.</li>"
+   "<li>Ta också en bild på platsen och spår som hål eller borrmjöl. Undvik att röra spillning eller djur som kan stickas.</li>"
    "<li>Skriv var i bostaden du hittade det och hur länge du har sett det.</li></ol>"
    "<p>Bilderna kan du bifoga i förfrågan här bredvid. Då blir det lättare för ett saneringsföretag att bedöma problemet innan någon kommer hem till dig.</p>"),
   ("När du behöver professionell hjälp",
    f"<p>Vägglöss, tyska kackerlackor och gnagare inne i bostaden behöver nästan alltid hjälp av en sanerare, eftersom de sprids och gömmer sig där du inte når. Husbock behöver bedömas om spåren ser färska ut. Bor du i hyresrätt eller bostadsrätt ska du kontakta hyresvärden eller föreningen först; läs {_lank('vem-betalar-sanering','Vem betalar sanering av skadedjur?')}.</p>"),
  ],
  "faq": [
-  ("Hur vet jag om det är vägglöss eller loppor?", "Vägglöss är platta, rödbruna och cirka 5–6 mm, och bett kommer ofta i rader på kroppen efter natten. Loppor är mindre, hoppar och biter oftare runt anklar och ben. Hittar du små svarta prickar och skal i sängens sömmar talar det för vägglöss."),
+  ("Hur vet jag om det är vägglöss eller loppor?", "Vägglöss är platta, rödbruna och cirka 5–6 mm, och kryper. Loppor är mindre och kan hoppa. Bettens utseende eller placering räcker inte för säker artbestämning. Hittar du små svarta prickar och skal i sängens sömmar talar det för vägglöss."),
   ("Är alla kackerlackor skadedjur?", "Nej. Markkackerlackan lever utomhus, förirrar sig ibland in men bildar inga bestånd inomhus och gör ingen skada. Den tyska kackerlackan, som känns igen på två svarta längsgående streck på halsskölden, förökar sig inomhus och behöver saneras."),
   ("Kan jag skicka en bild och få hjälp att identifiera krypet?", "Ja. Bifoga bilder i förfrågan, gärna med ett mynt eller en linjal bredvid för storleken, och beskriv var du hittade det."),
  ],
@@ -194,3 +194,4 @@ def ortlankar(related, local):
     """Länkar från en guide till ortssidor för samma skadedjur."""
     valda = [l for l in local if l["pest"] in related] or [l for l in local if l["pest"] in ("ovriga-skadedjur", "ovrig-sanering")]
     return "".join(f'<a href="/{l["slug"]}/">{l["h1"]}</a>' for l in valda[:8]) + '<a href="/orter/">Alla orter</a>'
+

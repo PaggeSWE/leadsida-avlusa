@@ -349,3 +349,17 @@ section{scroll-margin-top:80px}
 .aside .tiles:not(.cols-1) .tile label{flex-direction:column;align-items:flex-start;gap:5px;min-height:76px}
 @media (max-width:520px){.hero .tile label{min-height:62px}.hero-photo{max-height:230px}.hero .tiles:not(.cols-1) .tile label{font-size:.82rem}}
 @media (max-width:350px){.hero .tiles:not(.cols-1) .tile label{flex-direction:column;align-items:flex-start;min-height:68px;font-size:.78rem}}
+
+
+/* Artfoton behåller hela bilden, inklusive storleksreferenser och spröt. */
+.species-gallery{margin:0 0 2rem}
+.species-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.species-photo{margin:0;min-width:0;border:1px solid var(--line,#d9dfd9);background:var(--white,#fff);overflow:hidden}
+.species-photo>a{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:#f2f4f0;padding:8px}
+.species-photo img{width:100%;height:100%;max-height:300px;object-fit:contain;display:block}
+.species-photo figcaption{padding:14px}
+.species-photo figcaption strong{display:block;font-size:1rem}
+.species-photo figcaption i{display:block;font-size:.81rem;color:var(--muted)}
+.species-photo figcaption p{font-size:.91rem;line-height:1.55;margin:.6em 0}
+.species-photo figcaption .photo-credit{font-size:.73rem;color:var(--muted);overflow-wrap:anywhere;margin-bottom:0}
+@media(max-width:520px){.species-grid{grid-template-columns:1fr;gap:14px}}

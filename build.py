@@ -5,6 +5,11 @@ import os, json, shutil, html
 from content import ICONS, PESTS, PROPERTY, URGENCY, FAQ, LOCAL
 from seo_content import GUIDES, LOCAL_EXTRA, DATE; from nya_guider import NYA; GUIDES = GUIDES + NYA; from fordjupning import FORDJUP; from innehall2 import NYA2, FORDJUP2, LOKALT, ortlankar; GUIDES = GUIDES + NYA2; FORDJUP.update(FORDJUP2)
 from urllib.parse import urlencode, quote
+from growth_content import PHOTOS, photo_gallery, LOCAL_DETAIL, SPRING, SEASON_DATE, SEASON_LINK
+GUIDES = GUIDES + [SPRING]
+PHOTO_SLUGS = {p[1] for p in PHOTOS}
+UPDATED_SLUGS = PHOTO_SLUGS | {"identifiera-skadedjur", "skadedjur-pa-varen", "loppor"}
+
 
 SITE = "https://avlusa.se"
 BRAND = "Avlusa"
@@ -58,7 +63,7 @@ def head(title, desc, path, ld=None, noindex=False):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=5">
 {ldj}
 </head>
 <body>
@@ -258,7 +263,7 @@ def kb_index():
                 "Lär dig känna igen vanliga skadedjur, vem som betalar saneringen, vad försäkringen täcker och när du behöver professionell hjälp.",
                 "/kunskapsbank/", [ld]) + f'''
 <section class="page-hero"><div class="wrap">{c}<p class="eyebrow">Kunskapsbank</p><h1>Kunskapsbank om skadedjur</h1><p class="lede">Identifiering, förebyggande åtgärder och råd om när det är dags att ta hjälp. Skrivet för dig som bor i lägenhet, villa eller fritidshus.</p></div></section>
-<section class="sec sec-tight"><div class="wrap"><h2>Skadedjur</h2><div class="kb">{cards}</div></div></section>
+<section class="sec sec-tight"><div class="wrap"><h2>Skadedjur</h2><p><a href="/kunskapsbank/identifiera-skadedjur/">Osäker på vad du hittat? Jämför riktiga artfoton.</a></p><div class="kb">{cards}</div></div></section>
 <section class="sec sec-tight sec-sand"><div class="wrap"><h2>Guider</h2><p>Vem ska betala, vad täcker försäkringen och hur blir du av med vanliga skadedjur? Guiderna hjälper dig att veta vad du ska göra först.</p><div class="kb">{guides}</div></div></section>
 <section class="sec sec-tight"><div class="wrap"><h2>Hjälp på din ort</h2><div class="related">{locs}</div></div></section><section class="sec sec-tight sec-sand"><div class="wrap" style="max-width:680px">{lead_form(heading="Behöver du hjälp? Skicka en förfrågan")}</div></section>
 ''' + foot("/#forfragan")
@@ -268,17 +273,12 @@ def article(p):
     x = FORDJUP.get(p["slug"], {}); body = "".join(f'<h2>{e(h)}</h2>{t}' for h, t in p["sections"] + x.get("sections", [])) + (f'<h2>Vanliga frågor</h2><div class="faq">{faq_html(x["faq"])}</div>' if x.get("faq") else "") + (('<h2>Källor</h2><ul class="sources">' + "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener noreferrer">{e(t)}</a></li>' for t, u in x["sources"]) + '</ul>') if x.get("sources") else "")
     if p["slug"] == "vaggloss":
         body = f'<figure class="article-photo"><img src="{MATTRESS_IMAGE}" width="1440" height="960" alt="Madrassöm inspekteras med ficklampa" loading="lazy" decoding="async"><figcaption>Illustrationsbild – inspektion av en madrass, inte ett foto av vägglöss.</figcaption></figure>' + body
-    photo_links = {
-        "vaggloss": ("https://wwwn.cdc.gov/phil/Details.aspx?pid=12704", "Se en verklig bild av en vuxen vägglus hos CDC", "CDC / Blaine Mathison"),
-        "kackerlackor": ("https://commons.wikimedia.org/wiki/File:Blatella_germanica_(German_cockroach).jpg", "Se en verklig bild av en tysk kackerlacka", "U.S. EPA / Wikimedia Commons"),
-        "rattor-och-moss": ("https://commons.wikimedia.org/wiki/File:House_mouse_(Mus_musculus)_2808.jpg", "Se en verklig bild av en husmus", "Wikimedia Commons (CC0)")
-    }
-    if p["slug"] in photo_links:
-        url, label, credit = photo_links[p["slug"]]
-        body += f'<p class="source-note"><a href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(label)}</a> – {e(credit)}.</p>' 
+    body = photo_gallery(p["slug"]) + body
+    if p["slug"] in ("myror", "getingar", "loppor"):
+        body += SEASON_LINK
     art = {"@context":"https://schema.org","@type":"Article","headline":p["title"],"description":p["desc"],"inLanguage":"sv-SE",
            "author":{"@type":"Organization","name":BRAND},"publisher":{"@type":"Organization","name":BRAND,"logo":{"@type":"ImageObject","url":SITE+"/assets/favicon.svg"}},
-           "datePublished":"2026-12-15","dateModified":DATE,"image":SITE+HERO_IMAGE,"mainEntityOfPage":f'{SITE}/kunskapsbank/{p["slug"]}/'}
+           "datePublished":"2026-12-15","dateModified":SEASON_DATE if p["slug"] in UPDATED_SLUGS else DATE,"image":SITE+("/assets/images/skadedjur/"+next(x[0] for x in PHOTOS if x[1]==p["slug"])+".webp" if p["slug"] in PHOTO_SLUGS else HERO_IMAGE),"mainEntityOfPage":f'{SITE}/kunskapsbank/{p["slug"]}/'}
     rel = "".join(f'<a href="/kunskapsbank/{q["slug"]}/">{q["name"]}</a>' for q in PESTS if q["slug"] != p["slug"])
     near = [l for l in LOCAL if l["pest"] == p["slug"]] or [l for l in LOCAL if l["pest"] in ("ovriga-skadedjur", "ovrig-sanering")]
     near_html = "".join(f'<a href="/{l["slug"]}/">{l["h1"]}</a>' for l in near[:8])
@@ -300,7 +300,7 @@ def article(p):
 def local(l):
     p = P[l["pest"]]
     c, ld = crumbs([("/", "Start"), (None, l["h1"])])
-    body = "".join(f'<h2>{e(h)}</h2>{t}' for h, t in l["body"] + LOKALT.get(l["city"], []))
+    body = "".join(f'<h2>{e(h)}</h2>{t}' for h, t in l["body"] + (LOCAL_DETAIL[l["slug"]] if l["slug"] in LOCAL_DETAIL else LOKALT.get(l["city"], [])))
     svc = {"@context":"https://schema.org","@type":"Service","name":l["h1"],"serviceType":"Förmedling av skadedjursbekämpning och sanering",
            "areaServed":{"@type":"City","name":l["city"]},"provider":{"@type":"Organization","name":BRAND,"url":SITE}}
     same = [x for x in LOCAL if x["slug"] != l["slug"] and x["city"] == l["city"]]
@@ -321,16 +321,21 @@ def local(l):
 def guide(g):
     c, ld = crumbs([("/", "Start"), ("/kunskapsbank/", "Kunskapsbank"), (None, g["name"])])
     body = "".join(f'<h2>{e(h)}</h2>{t}' for h, t in g["sections"])
+    body = photo_gallery(g["slug"]) + body
+    if g["slug"] == "fagelloppor":
+        body += SEASON_LINK
+    published = g.get("date", DATE)
+    modified = SEASON_DATE if g["slug"] in UPDATED_SLUGS else published
     faq = f'<h2>Vanliga frågor</h2><div class="faq">{faq_html(g["faq"])}</div>' if g.get("faq") else ""
     src = "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener noreferrer">{e(t)}</a></li>' for t, u in g.get("sources", []))
     art = {"@context":"https://schema.org","@type":"Article","headline":g["title"],"description":g["desc"],"inLanguage":"sv-SE",
            "author":{"@type":"Organization","name":BRAND,"url":SITE},"publisher":{"@type":"Organization","name":BRAND,"logo":{"@type":"ImageObject","url":SITE+"/assets/favicon.svg"}},
-           "datePublished":DATE,"dateModified":DATE,"image":SITE+HERO_IMAGE,"mainEntityOfPage":f'{SITE}/kunskapsbank/{g["slug"]}/'}
+           "datePublished":published,"dateModified":modified,"image":SITE+("/assets/images/skadedjur/"+next(x[0] for x in PHOTOS if x[1]==g["slug"])+".webp" if g["slug"] in PHOTO_SLUGS else "/assets/images/skadedjur/vaggloss.webp" if g["slug"]=="identifiera-skadedjur" else HERO_IMAGE),"mainEntityOfPage":f'{SITE}/kunskapsbank/{g["slug"]}/'}
     pests = "".join(f'<a href="/kunskapsbank/{s}/">{P[s]["name"]}</a>' for s in g["related"])
     others = "".join(f'<li><a href="/kunskapsbank/{x["slug"]}/">{e(x["title"])}</a></li>' for x in GUIDES if x["slug"] != g["slug"])
     lds = [ld, art] + ([faq_ld(g["faq"])] if g.get("faq") else [])
     return head(g.get("seo_title", f'{g["title"]} | Avlusa'), g["desc"], f'/kunskapsbank/{g["slug"]}/', lds) + f'''
-<section class="page-hero"><div class="wrap">{c}<div class="ph-grid"><div><p class="eyebrow">Guide</p><h1>{e(g["title"])}</h1><p class="lede">{e(g["desc"])}</p><p class="source-note">Uppdaterad {DATE}</p></div><div class="ph-icon">{ico(g.get("icon", g["pest"]),"")}</div></div></div></section>
+<section class="page-hero"><div class="wrap">{c}<div class="ph-grid"><div><p class="eyebrow">Guide</p><h1>{e(g["title"])}</h1><p class="lede">{e(g["desc"])}</p><p class="source-note">Uppdaterad {modified}</p></div><div class="ph-icon">{ico(g.get("icon", g["pest"]),"")}</div></div></div></section>
 <div class="wrap article-grid">
  <article class="prose">{body}
   {faq}
@@ -436,8 +441,9 @@ def build():
         f.write('<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/integritet/"><link rel="canonical" href="https://avlusa.se/integritet/"><title>Integritetspolicy | Avlusa</title><p><a href="/integritet/">Till integritetspolicyn</a></p></html>')
     with open(os.path.join(OUT, "404.html"), "w") as f: f.write(notfound())
     urls = ["/", "/kunskapsbank/", "/om-avlusa/", "/integritet/", "/for-saneringsforetag/"] + [f'/kunskapsbank/{p["slug"]}/' for p in PESTS] + [f'/kunskapsbank/{g["slug"]}/' for g in GUIDES] + [f'/{l["slug"]}/' for l in LOCAL] + ["/orter/"]
+    updated_urls = {f'/kunskapsbank/{slug}/' for slug in UPDATED_SLUGS} | {f'/{slug}/' for slug in LOCAL_DETAIL} | {"/kunskapsbank/"}
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
-        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{DATE}</lastmod></url>" for u in urls) + "</urlset>\n")
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{SEASON_DATE if u in updated_urls else DATE}</lastmod></url>" for u in urls) + "</urlset>\n")
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
         f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     with open(os.path.join(OUT, "assets", "favicon.svg"), "w") as f:
@@ -446,3 +452,4 @@ def build():
 
 if __name__ == "__main__":
     build()
+
